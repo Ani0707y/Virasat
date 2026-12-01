@@ -171,9 +171,25 @@
       background: var(--surface-2); border: 1px solid var(--border); color: var(--sky); text-decoration: none;
     }
 
+    /* Chapter Merge Bar */
+    .merge-box {
+      background: rgba(212, 175, 55, 0.04);
+      border: 1px dashed rgba(212, 175, 55, 0.28);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: end;
+    }
+    .merge-box .merge-field { flex: 1; min-width: 185px; }
+    .merge-box label { display: block; font-size: 0.64rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+
     /* Registry List */
     .registry-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
-    .registry-toolbar input { flex: 1; min-width: 190px; }
+    .registry-toolbar input { flex: 1.2; min-width: 170px; }
+    .registry-toolbar select { flex: 1; min-width: 180px; }
     .registry-list { display: flex; flex-direction: column; gap: 8px; max-height: 540px; overflow-y: auto; padding-right: 4px; }
     .reg-item {
       display: flex; align-items: center; gap: 12px; padding: 10px 12px;
@@ -189,6 +205,7 @@
     .badge-cdn { color: var(--emerald); }
     .badge-local { color: var(--rose); }
     .badge-note { color: #e2c779; }
+    .badge-chap { color: var(--sky); }
     .reg-title { font-size: 0.88rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .reg-url { font-size: 0.7rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .reg-actions { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -203,7 +220,7 @@
 </head>
 <body>
 
-  <!-- Strict Security Lock Gate (Always asks for PIN on load) -->
+  <!-- Strict Security Lock Gate -->
   <div id="lock-screen">
     <div class="lock-box">
       <h1 class="serif">Virasat Curator Studio</h1>
@@ -272,7 +289,7 @@
     <!-- Ingestion Workbench -->
     <div class="panel">
       <div class="panel-title">
-        <span id="workbench-mode-label">2. Visual Ingestion &amp; UPSC / BPSC Deep-Research Synthesizer</span>
+        <span id="workbench-mode-label">2. Visual Ingestion &amp; Spectrum UPSC / BPSC Synthesizer</span>
         <button class="btn btn-sm" id="cancel-edit-btn" style="display:none;" onclick="resetForm()">✕ New Blank</button>
       </div>
 
@@ -322,8 +339,9 @@
           </div>
 
           <div class="form-group">
-            <label>Chapter / Era</label>
-            <input type="text" id="field-chapter" placeholder="e.g. The Revolt of 1857 / Historiography of 1857" />
+            <label>Spectrum Chapter (Select Standard Chapter or Type Custom)</label>
+            <input type="text" id="field-chapter" list="chapter-suggestions" placeholder="Pick a Spectrum chapter (e.g. The Revolt of 1857)..." />
+            <datalist id="chapter-suggestions"></datalist>
           </div>
 
           <div class="form-group">
@@ -371,8 +389,24 @@
         <span class="mono" style="font-size:0.7rem;">Drag ⋮⋮ or tap ▲▼ to reorder</span>
       </div>
 
+      <!-- 1-Click Chapter Merge / Cleanup Tool -->
+      <div class="merge-box">
+        <div class="merge-field">
+          <label>Cleanup: Merge From Stray Chapter</label>
+          <select id="merge-from"></select>
+        </div>
+        <div class="merge-field">
+          <label>Into Clean Spectrum Chapter</label>
+          <input type="text" id="merge-to" list="chapter-suggestions" placeholder="e.g. The Revolt of 1857" value="The Revolt of 1857" />
+        </div>
+        <button class="btn btn-emerald" id="merge-btn" onclick="mergeChapters()">⇄ Merge &amp; Commit</button>
+      </div>
+
       <div class="registry-toolbar">
-        <input type="text" id="filter-input" placeholder="Filter exhibits by title, year, or chapter..." oninput="renderRegistry()" />
+        <input type="text" id="filter-input" placeholder="Search title, year, or URL..." oninput="renderRegistry()" />
+        <select id="chapter-filter" onchange="renderRegistry()">
+          <option value="ALL">All Chapters</option>
+        </select>
         <button class="btn" onclick="sortChronologically()">⇅ Sort Chronologically</button>
         <button class="btn btn-gold" onclick="saveOrderToGitHub()">💾 Save Order to GitHub</button>
       </div>
@@ -395,6 +429,25 @@
 
   <script>
     const REQUIRED_PIN = "7714";
+
+    // Canonical Spectrum (Rajiv Ahir) Modern Indian History High-Yield Chapters
+    const SPECTRUM_CHAPTERS = [
+      "Advent of Europeans & British Expansion",
+      "Peasant & Tribal Uprisings (Pre-1857)",
+      "The Revolt of 1857",
+      "Socio-Religious Reform Movements",
+      "Early Nationalism & Foundation of INC",
+      "Era of Militant Nationalism & Swadeshi (1905–1909)",
+      "Revolutionary Activities (Phase I & II)",
+      "First World War, Home Rule & Lucknow Pact",
+      "Emergence of Gandhi & Early Satyagrahas",
+      "Non-Cooperation & Khilafat Movement",
+      "Civil Disobedience & Round Table Conferences",
+      "Quit India Movement & INA",
+      "Towards Independence & Partition (1945–1947)",
+      "Constitutional, Administrative & Economic Policies",
+      "Development of Indian Press & Education"
+    ];
 
     let activeRegistry = [];
     let isSyncedFromGitHub = false;
@@ -432,7 +485,7 @@
       return String(str || "").replace(/【[^】]*】/g, "").replace(/\[\d+\]/g, "").trim();
     }
 
-    // --- Strict Lock Gate (Always requires PIN on every page load/refresh) ---
+    // --- Strict Lock Gate ---
     function unlockConsole() {
       const pinEl = document.getElementById("pin-input");
       const pin = pinEl.value.trim();
@@ -469,6 +522,7 @@
       document.getElementById("cld-cloud").value = localStorage.getItem("virasat_cld_cloud") || "";
       document.getElementById("cld-preset").value = localStorage.getItem("virasat_cld_preset") || "Virasat";
       updateCdnIndicator();
+      refreshChapterControls();
       setupDropzone();
       setupLivePreview();
       fetchRegistry();
@@ -499,6 +553,66 @@
       document.getElementById("cdn-indicator").textContent = cloud
         ? `☁ Active: ${cloud} (${preset})`
         : "⚠ Set Cloudinary Cloud Name";
+    }
+
+    // --- Chapter Controls (Datalist + Registry Filter + 1-Click Merge) ---
+    function refreshChapterControls() {
+      const counts = new Map();
+      activeRegistry.forEach(item => {
+        const ch = String(item.chapter || "Uncategorized").trim();
+        counts.set(ch, (counts.get(ch) || 0) + 1);
+      });
+
+      // 1. Datalist suggestions (Spectrum + any existing custom chapters)
+      const allSuggestions = Array.from(new Set([...SPECTRUM_CHAPTERS, ...counts.keys()]));
+      document.getElementById("chapter-suggestions").innerHTML = allSuggestions
+        .map(c => `<option value="${c.replace(/"/g, '&quot;')}"></option>`)
+        .join("");
+
+      // 2. Registry Chapter Filter dropdown
+      const filterEl = document.getElementById("chapter-filter");
+      const prevFilter = filterEl.value || "ALL";
+      filterEl.innerHTML = `<option value="ALL">All Chapters (${activeRegistry.length})</option>` +
+        Array.from(counts.entries())
+          .map(([ch, cnt]) => `<option value="${ch.replace(/"/g, '&quot;')}">${ch} (${cnt})</option>`)
+          .join("");
+      filterEl.value = Array.from(filterEl.options).some(o => o.value === prevFilter) ? prevFilter : "ALL";
+
+      // 3. Merge-From dropdown (sorted by smallest count first so stray 1-exhibit chapters appear on top!)
+      const mergeFrom = document.getElementById("merge-from");
+      const sortedByCount = Array.from(counts.entries()).sort((a, b) => a[1] - b[1]);
+      mergeFrom.innerHTML = sortedByCount.length
+        ? sortedByCount.map(([ch, cnt]) => `<option value="${ch.replace(/"/g, '&quot;')}">${ch} (${cnt})</option>`).join("")
+        : `<option value="">No chapters yet</option>`;
+    }
+
+    async function mergeChapters() {
+      const fromCh = document.getElementById("merge-from").value;
+      const toCh = document.getElementById("merge-to").value.trim();
+      if (!fromCh || !toCh) return setStatus("Select both source and target chapters.", "err");
+      if (fromCh === toCh) return setStatus("Source and target chapters are identical.", "info");
+
+      const affected = activeRegistry.filter(x => String(x.chapter || "Uncategorized").trim() === fromCh);
+      if (!affected.length) return setStatus("No exhibits found in that chapter.", "info");
+
+      if (!confirm(`Move all ${affected.length} exhibit(s) from "${fromCh}" → "${toCh}" and commit to GitHub?`)) return;
+
+      const btn = document.getElementById("merge-btn");
+      btn.disabled = true;
+      try {
+        setStatus(`Merging ${affected.length} exhibit(s) into "${toCh}"...`, "info");
+        activeRegistry.forEach(item => {
+          if (String(item.chapter || "Uncategorized").trim() === fromCh) {
+            item.chapter = toCh;
+          }
+        });
+        await commitRegistryToGitHub(`Merge chapter "${fromCh}" into "${toCh}"`);
+        setStatus(`✓ Merged ${affected.length} exhibit(s) from "${fromCh}" → "${toCh}" and synced to GitHub!`, "ok");
+      } catch (err) {
+        setStatus(`Merge failed: ${err.message}`, "err");
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     // --- Live Preview ---
@@ -617,6 +731,7 @@
         isSyncedFromGitHub = true;
         badge.textContent = `✓ Live GitHub Synced (${activeRegistry.length} exhibits)`;
         badge.style.color = "var(--emerald)";
+        refreshChapterControls();
         renderRegistry();
       } catch (err) {
         isSyncedFromGitHub = false;
@@ -648,6 +763,7 @@
       const out = await res.json();
       if (!res.ok) throw new Error(out.message || `GitHub PUT ${res.status}`);
       fileSha = out.content.sha;
+      refreshChapterControls();
       renderRegistry();
     }
 
@@ -661,7 +777,7 @@
 
         const year = document.getElementById("field-year").value.trim();
         const title = document.getElementById("field-title").value.trim();
-        const chapter = document.getElementById("field-chapter").value.trim() || "Modern Indian History";
+        const chapter = document.getElementById("field-chapter").value.trim() || "The Revolt of 1857";
         const wing = document.getElementById("field-wing").value.trim() || "Virasat Chronological Corridor";
         const aspect = document.getElementById("field-aspect").value;
         const insight = document.getElementById("field-insight").value.trim();
@@ -714,12 +830,16 @@
     // --- Registry Manager ---
     function renderRegistry() {
       const q = document.getElementById("filter-input").value.toLowerCase().trim();
+      const chFilter = document.getElementById("chapter-filter").value;
       const list = document.getElementById("registry-list");
       document.getElementById("reg-count").textContent = activeRegistry.length;
 
       list.innerHTML = "";
       activeRegistry.forEach((item, idx) => {
-        const hay = `${item.year} ${item.title} ${item.chapter} ${item.image}`.toLowerCase();
+        const itemCh = String(item.chapter || "Uncategorized").trim();
+        if (chFilter !== "ALL" && itemCh !== chFilter) return;
+
+        const hay = `${item.year} ${item.title} ${itemCh} ${item.image}`.toLowerCase();
         if (q && !hay.includes(q)) return;
 
         const isCdn = item.image && item.image.startsWith("https://res.cloudinary.com/");
@@ -736,7 +856,7 @@
           <div class="reg-meta">
             <div class="reg-badges mono">
               <span>A.D. ${item.year}</span>
-              <span>• ${item.aspect}</span>
+              <span class="badge-chap">• ${itemCh}</span>
               ${item.insight ? `<span class="badge-note">• ✎ Note</span>` : `<span style="color:var(--muted)">• No Note</span>`}
               <span class="${isCdn ? 'badge-cdn' : 'badge-local'}">• ${isCdn ? '☁ CDN' : '⚠ Local'}</span>
             </div>
@@ -825,7 +945,7 @@
       uploadedOriginalFile = null;
       currentPreviewDataUrl = "";
       document.getElementById("file-input").value = "";
-      document.getElementById("workbench-mode-label").textContent = "2. Visual Ingestion & UPSC / BPSC Deep-Research Synthesizer";
+      document.getElementById("workbench-mode-label").textContent = "2. Visual Ingestion & Spectrum UPSC / BPSC Synthesizer";
       document.getElementById("cancel-edit-btn").style.display = "none";
       document.getElementById("commit-btn").textContent = "⚡ UPLOAD TO CLOUDINARY & COMMIT JSON";
       ["field-year", "field-chapter", "field-title", "field-image", "field-insight", "field-tags", "field-context", "curator-hint"].forEach(id => {
@@ -837,8 +957,6 @@
     }
 
     // --- 2-Stage UPSC / BPSC Deep Research Pipeline ---
-    // Stage 1: Qwen 3.8 27B Vision (Identifies exact subject + visible text on artwork)
-    // Stage 2: OpenAI GPT-OSS 120B + Live Browser Search (Exa) -> UPSC + BPSC Prelims & Mains fact-checked notes
     async function imageSourceToDataUrl(src) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -928,22 +1046,25 @@ Return ONLY valid JSON:
         ? `Write "insight" and "context" in crystal-clear, natural HINGLISH (conversational Hindi in English script + exact English UPSC/BPSC terminology, Acts, dates, committees, and quotes). Easy to revise in 5 seconds, zero textbook fluff.`
         : `Write "insight" and "context" in crisp, direct everyday English—packed with verified UPSC/BPSC Prelims & Mains facts, zero dry filler.`;
 
-      const researchPrompt = `You are an elite UPSC CSE & BPSC (Bihar PSC) Modern Indian History faculty & fact-checker (Spectrum / Bipan Chandra / NCERT standard).
+      const allowedChaptersList = SPECTRUM_CHAPTERS.map((c, i) => `${i + 1}. "${c}"`).join("\n");
+
+      const researchPrompt = `You are an elite UPSC CSE & BPSC (Bihar PSC) Modern Indian History faculty & fact-checker (Spectrum by Rajiv Ahir / NCERT standard).
 Use your browser_search tool to verify EVERY date, Act, British commander, commission, quote, and Bihar/BPSC link for this subject BEFORE writing:
 - Subject: "${idInfo.subject}"
 - Visible text on artwork: "${idInfo.visible_text || "none"}"
 - Category: "${idInfo.category}"
 - Curator Hint: "${hint || "none"}"
 
-CRITICAL UPSC + BPSC ACCURACY & HIGH-YIELD RULES:
-1. ZERO HALLUCINATION: Verify every single date, Act, name, and quote via browser_search. Never confuse Viceroys, Acts, or historians.
+CRITICAL UPSC + BPSC ACCURACY & SPECTRUM CHAPTER LOCK RULES:
+1. ZERO HALLUCINATION: Verify every single date, Act, name, and quote via browser_search.
 2. "year": The TRUE 4-digit historical year (for books = exact first publication year, e.g., R.C. Majumdar = "1957", S.N. Sen = "1957", Savarkar = "1909"; for Viceroys/events = their defining landmark year, e.g., Lord Canning = "1858", Battle of Plassey = "1757").
-3. "chapter": Exact Spectrum/UPSC chapter name (e.g., "The Revolt of 1857", "Historiography of 1857", "Crown Rule & Constitutional Acts", "Gandhian Era").
+3. "chapter": MUST pick EXACTLY ONE chapter string verbatim from this canonical Spectrum list (NEVER invent new one-off chapter names! Note: ALL 1857 leaders, Bihar 1857, Queen Victoria's 1858 Proclamation, Lord Canning's 1857–58 role, and 1857 historiography books belong under "The Revolt of 1857"):
+${allowedChaptersList}
 4. "title": Crisp, memorable exhibit title.
 5. "insight": ${styleGuide} Format as 4 to 6 high-yield exam bullet points separated by "\\n" (each starting with "• "). MUST cover ALL Prelims + Mains exam-askable points:
-   - Exact tenure/dates, key Acts & provisions (e.g. Portfolio System, Doctrine of Lapse withdrawal, IPC, High Courts, Universities).
+   - Exact tenure/dates, key Acts & provisions.
    - For Revolt centres/leaders: exact centre, Indian leader, AND the British officer who suppressed it (classic match-the-following PYQ!).
-   - For historians/books: exact publication year, commissioning body/foreword if any, and their exact famous thesis/quote (e.g. "Neither first, nor national, nor a war of independence").
+   - For historians/books: exact publication year, commissioning body/foreword if any, and their exact famous thesis/quote.
    - BIHAR / BPSC ANGLE: Whenever the topic has ANY connection to Bihar (Arrah, Jagdishpur, Danapur, Patna, Peer Ali, Kunwar Singh, Amar Singh, Santhal, Champaran, etc.), explicitly include that BPSC-specific fact!
 6. "tags": 4 to 5 ultra-specific Prelims recall hooks (exact Acts, years, nicknames, commanders, or famous quotes — NEVER generic filler like "Indian History" or "UPSC").
 7. "context": 2 crisp, fact-checked sentences giving the Mains-ready historical significance and turning point.
@@ -952,7 +1073,7 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
 {
   "year": "<4-digit YYYY>",
   "title": "<crisp title>",
-  "chapter": "<accurate chapter>",
+  "chapter": "<exact chapter string from the Spectrum list above>",
   "wing": "Virasat Chronological Corridor",
   "insight": "• Point 1\\n• Point 2\\n• Point 3\\n• Point 4\\n• Point 5",
   "tags": ["<hook 1>", "<hook 2>", "<hook 3>", "<hook 4>", "<hook 5>"],
@@ -972,7 +1093,7 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
             reasoning_effort: "low",
             tools: [{ type: "browser_search" }],
             messages: [
-              { role: "system", content: "You are a strict UPSC CSE & BPSC Modern Indian History fact-checker. Always verify dates, Acts, commanders, and quotes with browser_search and return strictly valid JSON." },
+              { role: "system", content: "You are a strict UPSC CSE & BPSC Modern Indian History fact-checker. Always verify dates, Acts, commanders, and quotes with browser_search, pick a chapter strictly from the provided Spectrum list, and return strictly valid JSON." },
               { role: "user", content: researchPrompt }
             ]
           });
@@ -986,7 +1107,6 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
         }
       }
 
-      // Final fallback: Qwen 3.8 if GPT-OSS browser_search is temporarily busy
       setStatus(`Fallback: Deep UPSC/BPSC synthesis for "${idInfo.subject}" via Qwen 3.8...`, "info");
       const fbData = await groqChat(apiKey, {
         model: "qwen/qwen3.8-27b",
@@ -994,7 +1114,7 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
         max_tokens: 1300,
         response_format: { type: "json_object" },
         messages: [
-          { role: "system", content: "You are a strict UPSC CSE & BPSC Modern Indian History fact-checker. Never guess or mix up facts. Return strictly valid JSON." },
+          { role: "system", content: "You are a strict UPSC CSE & BPSC Modern Indian History fact-checker. Pick a chapter strictly from the provided Spectrum list and return strictly valid JSON." },
           { role: "user", content: researchPrompt.replace("Use your browser_search tool to verify", "Carefully recall and verify") }
         ]
       });
