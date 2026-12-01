@@ -3,298 +3,461 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Modern Indian History — Visual Timeline</title>
+  <title>Virasat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #000000;
-      --gold: #d6b26d;
-      --ivory: #ede6d6;
-      --drawer-bg: rgba(10, 10, 13, 0.94);
-      --card-bg: rgba(18, 18, 22, 0.85);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --note-font-size: 1.04rem;
+      --void: #000000;
+      --ink: #f3efe6;
+      --ink-dim: rgba(243, 239, 230, 0.56);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.32);
+      --glass: rgba(10, 10, 13, 0.86);
+      --border: rgba(255, 255, 255, 0.11);
+      --note-size: 1.05rem;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      width: 100%;
+      height: 100%;
+      background: var(--void);
+      color: var(--ink);
       overflow: hidden;
-      background: #000000;
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .gallery-stage {
+    /* Main Horizontal Corridor */
+    #corridor {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, #08080a 0%, #000000 85%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Sacred Horizontal Corridor */
-    .corridor {
-      position: relative;
-      z-index: 5;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      overflow-x: auto;
-      overflow-y: hidden;
       display: flex;
       align-items: center;
-      padding: 0 16vw;
-      gap: clamp(5rem, 9.5vw, 11.5rem);
-      scroll-behavior: auto;
+      gap: clamp(56px, 9vw, 132px);
+      padding: 0 clamp(24vw, 30vw, 36vw);
+      overflow-x: auto;
+      overflow-y: hidden;
       scrollbar-width: none;
       -ms-overflow-style: none;
       cursor: grab;
-      touch-action: pan-x;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: filter 0.4s ease, opacity 0.4s ease;
+      background: var(--void);
     }
+    #corridor::-webkit-scrollbar { display: none; }
+    #corridor.dragging { cursor: grabbing; }
 
-    .corridor.is-dragging { cursor: grabbing; }
-    .corridor::-webkit-scrollbar { display: none; }
-    .corridor.is-blurred {
-      filter: blur(14px) brightness(0.32);
-      pointer-events: none;
-    }
-
-    .exhibit-item {
-      position: relative;
+    /* Exhibit Plinth */
+    .exhibit {
       flex: 0 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition:
-        opacity 0.55s cubic-bezier(0.2, 0.9, 0.3, 1),
-        transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1),
-        filter 0.55s cubic-bezier(0.2, 0.9, 0.3, 1);
-    }
-
-    .corridor.cinema-active .exhibit-item:not(.is-focused) {
-      opacity: 0.25;
-      filter: brightness(0.65);
-      transform: scale(0.97);
-    }
-
-    .corridor.cinema-active .exhibit-item.is-focused {
-      opacity: 1;
-      transform: scale(1.02);
-    }
-
-    /* Silent Recall / Quiz Mode (Toggle with 'R' key) */
-    body.recall-mode .exhibit-label {
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    body.recall-mode .exhibit-item.is-focused .exhibit-label {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .canvas-wrap {
       position: relative;
-      height: clamp(270px, 55vh, 520px);
-      aspect-ratio: 4 / 3;
-      max-width: 84vw;
-      border-radius: 4px;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    /* Cinema Focus Hover Dimming (Desktop) */
+    @media (hover: hover) and (pointer: fine) {
+      #corridor.has-hover .exhibit { opacity: 0.24; }
+      #corridor.has-hover .exhibit.is-hovered { opacity: 1; transform: translateY(-4px); }
+    }
+
+    /* Artwork Stage + Subtle Floor Reflection */
+    .art-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: zoom-in;
+    }
+
+    .art-frame {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050507;
       overflow: hidden;
-      background: #0a0a0c;
-      box-shadow:
-        0 20px 50px -10px rgba(0, 0, 0, 0.95),
-        0 8px 20px -4px rgba(0, 0, 0, 0.8),
-        0 0 0 1px rgba(255, 255, 255, 0.08);
-      cursor: pointer;
-      transition: box-shadow 0.5s ease;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.92);
     }
 
-    .canvas-wrap.aspect-wide { aspect-ratio: 16 / 10; }
-    .canvas-wrap.aspect-tall { aspect-ratio: 3 / 4; height: clamp(290px, 58vh, 550px); }
-    .canvas-wrap.aspect-classic { aspect-ratio: 4 / 3; }
-
-    .exhibit-item.is-focused .canvas-wrap {
-      box-shadow:
-        0 30px 70px -10px rgba(0, 0, 0, 1),
-        0 0 38px rgba(214, 178, 109, 0.2),
-        0 0 0 1px rgba(214, 178, 109, 0.42);
+    .exhibit[data-aspect="classic"] .art-frame {
+      height: clamp(320px, 56vh, 520px);
+      width: clamp(256px, 44.8vh, 416px);
+    }
+    .exhibit[data-aspect="tall"] .art-frame {
+      height: clamp(340px, 58vh, 540px);
+      width: clamp(248px, 42.5vh, 396px);
+    }
+    .exhibit[data-aspect="wide"] .art-frame {
+      height: clamp(260px, 46vh, 440px);
+      width: clamp(390px, 70vh, 660px);
     }
 
-    .canvas-image {
+    .art-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      image-rendering: high-quality;
-      transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+      transition: opacity 0.45s ease;
     }
 
-    .exhibit-item.is-focused .canvas-image {
-      transform: scale(1.022);
-    }
-
-    .exhibit-label {
-      margin-top: 22px;
-      text-align: center;
-      width: clamp(260px, 34vw, 460px);
-      max-width: 86vw;
-      min-height: 62px;
-      display: flex;
+    .art-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-      pointer-events: none;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, #111116 0%, #050507 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 20px;
+      text-align: center;
     }
-
-    .year-stamp {
-      font-family: 'JetBrains Mono', 'Cinzel', monospace;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
+    .art-fallback.visible { display: flex; }
+    .art-fallback-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
       color: var(--gold);
-      min-height: 1.2em;
+    }
+    .art-fallback-title {
+      font-size: 0.86rem;
+      color: var(--ink-dim);
+      max-width: 220px;
     }
 
-    .title-stamp {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(0.98rem, 1.3vw, 1.22rem);
-      font-weight: 500;
-      line-height: 1.35;
-      letter-spacing: 0.015em;
-      color: var(--ivory);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-      min-height: 2.7em;
-    }
-
-    .tw-cursor::after {
-      content: "▍";
-      display: inline-block;
-      margin-left: 3px;
-      color: var(--gold);
-      font-size: 0.85em;
-      animation: caretBlink 0.65s infinite;
-    }
-
-    @keyframes caretBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .floor-reflection {
-      position: relative;
-      margin-top: 8px;
+    /* Subtle Inverted Floor Reflection */
+    .art-reflection {
       width: 100%;
-      height: 64px;
+      height: 68px;
+      margin-top: 6px;
       overflow: hidden;
       pointer-events: none;
-      opacity: 0.16;
-      filter: blur(2.2px);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, transparent 90%);
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, transparent 90%);
-      transition: opacity 0.5s ease;
+      opacity: 0.22;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 92%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 92%);
+      filter: blur(1.4px);
     }
-
-    .exhibit-item.is-focused .floor-reflection { opacity: 0.28; }
-
-    .reflection-img {
+    .art-reflection img {
       width: 100%;
-      height: 170px;
+      height: 220px;
       object-fit: cover;
-      object-position: bottom center;
+      object-position: bottom;
       transform: scaleY(-1);
       display: block;
     }
 
-    .corridor-bar-track {
+    /* Inscription Labels (Year + Visual Title ONLY) */
+    .inscription {
+      margin-top: -36px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: min(86vw, 460px);
+      transition: opacity 0.35s ease;
+    }
+    .year-stamp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      color: var(--gold);
+      margin-bottom: 6px;
+      min-height: 1.1em;
+    }
+    .title-stamp {
+      font-size: clamp(1.12rem, 1.8vw, 1.44rem);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: var(--ink);
+      line-height: 1.28;
+      min-height: 1.3em;
+    }
+
+    /* Silent Recall / Quiz Mode (R key) */
+    body.recall-mode .inscription { opacity: 0; }
+    body.recall-mode .exhibit:hover .inscription,
+    body.recall-mode .exhibit.is-hovered .inscription { opacity: 1; }
+
+    /* ============================================================
+       ZERO-CLUTTER BOTTOM RAIL: Hairline Progress + Hold-to-Warp
+       + Subtle Chapter Whisper
+       ============================================================ */
+    #bottom-rail {
       position: fixed;
-      bottom: 0;
       left: 0;
       right: 0;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.05);
-      z-index: 20;
+      bottom: 0;
+      height: 36px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    /* Faint Chapter Whisper right above the hairline */
+    #chapter-whisper {
+      position: fixed;
+      left: 50%;
+      bottom: 11px;
+      transform: translateX(-50%);
+      z-index: 130;
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(243, 239, 230, 0.34);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+      white-space: nowrap;
+      max-width: 82vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #chapter-whisper:hover,
+    #chapter-whisper:focus-visible {
+      color: var(--ink);
+      background: rgba(14, 14, 18, 0.85);
+      border-color: rgba(212, 175, 55, 0.35);
+      outline: none;
+    }
+    #chapter-whisper.hidden-during-warp {
+      opacity: 0;
       pointer-events: none;
     }
 
-    .corridor-bar {
+    /* Ghost Scrubber Pill (Visible ONLY while holding/scrubbing bottom edge) */
+    #warp-hud {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 6px);
+      z-index: 140;
+      pointer-events: none;
+      opacity: 0;
+      background: rgba(10, 10, 14, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #warp-hud.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    #warp-dir { color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+    #warp-label { color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+
+    /* Bottom Hairline Track & Fill */
+    #progress-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      position: relative;
+      transition: height 0.18s ease, background 0.18s ease;
+    }
+    #bottom-rail:hover #progress-track,
+    #bottom-rail.warping #progress-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    #progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #b85d3b, var(--gold));
-      box-shadow: 0 0 10px rgba(214, 178, 109, 0.6);
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.55), var(--gold));
+      transition: width 0.06s linear;
     }
 
-    /* High-Res Optical Loupe */
-    .optical-loupe {
-      position: fixed;
-      width: 196px;
-      height: 196px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(214, 178, 109, 0.85);
-      box-shadow:
-        0 18px 48px rgba(0, 0, 0, 0.92),
-        0 0 0 1px rgba(0, 0, 0, 0.8),
-        inset 0 0 22px rgba(0, 0, 0, 0.45);
-      background-repeat: no-repeat;
-      background-color: #050507;
-      pointer-events: none;
-      z-index: 1200;
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.88);
-      transition: opacity 0.16s ease, transform 0.16s ease;
-      image-rendering: high-quality;
-    }
-    .optical-loupe.is-active {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-    .optical-loupe::after {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    /* Double-Click / Double-Tap Sanctuary */
-    .sanctuary-overlay {
+    /* ============================================================
+       CHAPTER INDEX OVERLAY (Blurred Dark Glass)
+       ============================================================ */
+    #chapter-overlay {
       position: fixed;
       inset: 0;
-      z-index: 900;
-      background: rgba(4, 4, 6, 0.84);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      display: grid;
-      grid-template-columns: 1fr 430px;
+      z-index: 400;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.25s ease;
+    }
+    #chapter-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .chapter-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 78vh;
+      background: rgba(12, 12, 16, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95);
+    }
+    .chapter-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chapter-sheet-head span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .chapter-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink-dim);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+    .chapter-close:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.35); }
+
+    .chapter-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+    .chapter-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 13px 15px;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .chapter-btn:hover {
+      background: rgba(212, 175, 55, 0.08);
+      border-color: rgba(212, 175, 55, 0.4);
+      transform: translateX(2px);
+    }
+    .chapter-btn.active {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold);
+    }
+    .chapter-btn-name {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.04rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .chapter-btn-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-dim);
+      margin-top: 2px;
+    }
+    .chapter-btn-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
-    .sanctuary-overlay.is-open {
+    /* ============================================================
+       HIGH-RES OPTICAL LOUPE (Magnifying Inspect)
+       ============================================================ */
+    #optical-loupe {
+      position: fixed;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.92), inset 0 0 22px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      z-index: 650;
+      display: none;
+      background-color: #050507;
+      background-repeat: no-repeat;
+      transform: translate(-50%, -50%);
+    }
+    #optical-loupe::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.12), transparent 55%);
+    }
+
+    /* ============================================================
+       DOUBLE-CLICK SANCTUARY + CURATOR'S COMPANION DRAWER
+       ============================================================ */
+    #sanctuary {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: none;
+      grid-template-columns: 1fr 410px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    #sanctuary.open {
+      display: grid;
       opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
     }
 
     .sanctuary-stage {
@@ -303,443 +466,721 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2.5rem 2.5rem 3.5rem;
+      padding: 28px;
       overflow: hidden;
     }
-
-    .sanctuary-art-frame {
+    .sanctuary-img-wrap {
       position: relative;
       max-width: 100%;
-      max-height: 76vh;
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow:
-        0 32px 90px rgba(0, 0, 0, 0.96),
-        0 0 0 1px rgba(214, 178, 109, 0.28);
-      cursor: crosshair;
-      background: #060608;
-    }
-
-    .sanctuary-art-img {
-      display: block;
-      max-width: 100%;
-      max-height: 76vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      image-rendering: high-quality;
-    }
-
-    .sanctuary-stage-bar {
-      margin-top: 1.15rem;
+      max-height: calc(100vh - 120px);
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
       justify-content: center;
+      cursor: crosshair;
+    }
+    #sanctuary-img {
+      max-width: 100%;
+      max-height: calc(100vh - 130px);
+      object-fit: contain;
+      border-radius: 2px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.95);
+      display: block;
     }
 
-    .sanc-pill {
+    .sanctuary-controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pill-btn {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #d8d2c5;
+      color: var(--ink);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      padding: 0.38rem 0.78rem;
+      font-size: 0.72rem;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
     }
-    .sanc-pill:hover, .sanc-pill.is-active {
+    .pill-btn:hover { border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); }
+    .pill-btn.active {
       border-color: var(--gold);
       color: var(--gold);
-      background: rgba(214, 178, 109, 0.1);
+      background: rgba(212, 175, 55, 0.12);
     }
 
+    /* NovelVerse-inspired Companion Drawer */
     .companion-drawer {
-      background: var(--drawer-bg);
-      border-left: 1px solid var(--border-subtle);
+      background: #0a0a0d;
+      border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      height: 100vh;
-      height: 100dvh;
-      transform: translateX(30px);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%;
+      overflow: hidden;
     }
-
-    .sanctuary-overlay.is-open .companion-drawer { transform: translateX(0); }
-
-    .drawer-top {
+    .companion-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      gap: 0.75rem;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
     }
-
-    .drawer-heading {
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: #ffffff;
+    .companion-head-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
     }
+    .companion-head-actions { display: flex; gap: 6px; align-items: center; }
 
-    .drawer-controls { display: flex; align-items: center; gap: 0.4rem; }
-
-    .drawer-scroll {
-      flex: 1;
+    .companion-body {
+      padding: 22px;
       overflow-y: auto;
-      padding: 1.4rem 1.5rem 2.2rem;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 16px;
+      flex: 1;
     }
-
-    .drawer-meta-header {
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .drawer-year-meta {
+    .companion-eyebrow {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.24em;
-      color: var(--gold);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      display: block;
-      margin-bottom: 0.4rem;
+      color: var(--gold);
+      margin-bottom: 6px;
     }
-    .drawer-title-meta {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.32rem;
+    .companion-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.48rem;
       font-weight: 500;
-      line-height: 1.32;
-      color: #f6f2ea;
+      line-height: 1.25;
+      color: var(--ink);
     }
 
     .insight-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 1.2rem 1.3rem;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 16px 18px;
     }
-
     .insight-card-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #8f8a80;
-      margin-bottom: 0.75rem;
-      display: block;
+      color: var(--ink-dim);
+      margin-bottom: 10px;
     }
-
     .insight-prose {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: var(--note-font-size);
-      line-height: 1.78;
-      color: #e9e4d9;
+      font-size: var(--note-size);
+      line-height: 1.65;
+      color: #eae5da;
       white-space: pre-line;
       user-select: text;
       -webkit-user-select: text;
     }
-
     .insight-empty {
       font-family: 'Newsreader', Georgia, serif;
       font-style: italic;
       font-size: 0.96rem;
-      color: rgba(237, 230, 214, 0.45);
-      line-height: 1.6;
+      color: var(--ink-dim);
     }
-
-    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-
-    .motif-tag {
-      font-size: 0.76rem;
-      color: #e4decb;
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      color: #d9d3c7;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 0.3rem 0.75rem;
       border-radius: 999px;
+      padding: 4px 10px;
     }
 
-    .quiet-toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(14px);
-      background: rgba(14, 14, 18, 0.92);
-      border: 1px solid rgba(214, 178, 109, 0.4);
-      color: var(--gold);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.5rem 1.1rem;
-      border-radius: 999px;
-      z-index: 1100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .quiet-toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
-
+    /* ============================================================
+       MOBILE RESPONSIVE VIEW (<900px)
+       ============================================================ */
     @media (max-width: 900px) {
-      .corridor {
-        padding: 0 9vw;
-        gap: 3.5rem;
-        scroll-snap-type: x proximity;
-        -webkit-overflow-scrolling: touch;
+      #corridor {
+        gap: 36px;
+        padding: 0 10vw;
+        scroll-snap-type: x mandatory;
       }
-      .exhibit-item { scroll-snap-align: center; }
+      .exhibit { scroll-snap-align: center; }
 
-      .canvas-wrap,
-      .canvas-wrap.aspect-classic,
-      .canvas-wrap.aspect-wide {
-        height: auto;
-        width: 82vw;
-        max-height: 54dvh;
-      }
-      .canvas-wrap.aspect-tall {
-        height: 54dvh;
-        width: auto;
-        max-width: 82vw;
-      }
-      .exhibit-label { margin-top: 18px; width: 84vw; }
-      .floor-reflection { height: 44px; }
+      .exhibit[data-aspect="classic"] .art-frame { width: 78vw; height: min(56vh, 96vw); }
+      .exhibit[data-aspect="tall"] .art-frame { width: 74vw; height: min(60vh, 102vw); }
+      .exhibit[data-aspect="wide"] .art-frame { width: 84vw; height: min(44vh, 56vw); }
 
-      .sanctuary-overlay {
+      #sanctuary {
         grid-template-columns: 1fr;
         grid-template-rows: auto 1fr;
         overflow-y: auto;
       }
-      .sanctuary-stage { padding: 1.25rem 1rem 1rem; }
-      .sanctuary-art-frame, .sanctuary-art-img { max-height: 42dvh; }
-      .companion-drawer {
-        height: auto;
-        min-height: 52dvh;
-        border-left: none;
-        border-top: 1px solid var(--border-subtle);
-        transform: translateY(20px);
+      .sanctuary-stage {
+        padding: 18px 14px 14px;
+        min-height: 46vh;
       }
-      .sanctuary-overlay.is-open .companion-drawer { transform: translateY(0); }
-      .drawer-scroll { overflow-y: visible; padding: 1.1rem 1.15rem 2.5rem; }
-      .optical-loupe { width: 150px; height: 150px; }
+      #sanctuary-img { max-height: 42vh; }
+      .companion-drawer {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        height: auto;
+        overflow: visible;
+      }
+      .companion-body { overflow: visible; padding: 18px 16px 40px; }
+      #optical-loupe { width: 165px; height: 165px; }
     }
   </style>
 </head>
 <body>
-  <div class="gallery-stage" aria-hidden="true"></div>
-  <main class="corridor" id="corridor" aria-label="Modern Indian History Visual Timeline"></main>
 
-  <div class="corridor-bar-track" aria-hidden="true">
-    <div class="corridor-bar" id="corridor-bar"></div>
+  <!-- Pure Black Exhibition Corridor -->
+  <main id="corridor" aria-label="Exhibition Corridor"></main>
+
+  <!-- Subtle Chapter Whisper Trigger -->
+  <button id="chapter-whisper" type="button" title="Switch Chapter (C)">Loading…</button>
+
+  <!-- Ghost Warp / Scrub HUD (only visible during bottom hold/drag) -->
+  <div id="warp-hud" aria-live="polite">
+    <span id="warp-dir"></span>
+    <span id="warp-label"></span>
   </div>
 
-  <div class="optical-loupe" id="optical-loupe" aria-hidden="true"></div>
+  <!-- Invisible Bottom Hold-to-Warp & Scrub Zone + Hairline Progress -->
+  <div id="bottom-rail" title="Hold left/right edge to fast-glide, or drag to scrub timeline">
+    <div id="progress-track">
+      <div id="progress-fill"></div>
+    </div>
+  </div>
 
-  <section class="sanctuary-overlay" id="sanctuary-overlay" aria-hidden="true">
-    <div class="sanctuary-stage" id="sanctuary-stage">
-      <div class="sanctuary-art-frame" id="sanctuary-art-frame">
-        <img class="sanctuary-art-img" id="sanctuary-art-img" src="" alt="High-Resolution Exhibit Inspection" />
+  <!-- Chapter Index Overlay -->
+  <div id="chapter-overlay" role="dialog" aria-modal="true" aria-label="Chapters">
+    <div class="chapter-sheet">
+      <div class="chapter-sheet-head">
+        <span>Archive Chapters</span>
+        <button class="chapter-close" id="chapter-close-btn" type="button">ESC</button>
       </div>
-      <div class="sanctuary-stage-bar">
-        <button type="button" class="sanc-pill is-active" id="loupe-toggle-btn">Loupe: ON (2.6×)</button>
-        <button type="button" class="sanc-pill" id="loupe-zoom-btn">Zoom: 2.6×</button>
-        <button type="button" class="sanc-pill" id="sanc-prev-btn">← Prev</button>
-        <button type="button" class="sanc-pill" id="sanc-next-btn">Next →</button>
+      <div class="chapter-list" id="chapter-list"></div>
+    </div>
+  </div>
+
+  <!-- Optical Loupe -->
+  <div id="optical-loupe" aria-hidden="true"></div>
+
+  <!-- Double-Click / Double-Tap Sanctuary -->
+  <section id="sanctuary" role="dialog" aria-modal="true" aria-label="Exhibit Sanctuary">
+    <div class="sanctuary-stage" id="sanctuary-stage">
+      <div class="sanctuary-img-wrap" id="sanctuary-img-wrap">
+        <img id="sanctuary-img" alt="" />
+      </div>
+      <div class="sanctuary-controls">
+        <button class="pill-btn active" id="loupe-toggle-btn" type="button">Loupe: ON (2.6×)</button>
+        <button class="pill-btn" id="loupe-zoom-btn" type="button">Zoom: 2.6×</button>
+        <button class="pill-btn" id="prev-btn" type="button">← Prev</button>
+        <button class="pill-btn" id="next-btn" type="button">Next →</button>
       </div>
     </div>
 
-    <aside class="companion-drawer" aria-label="Curator's Companion Notes">
-      <div class="drawer-top">
-        <span class="drawer-heading">Curator&rsquo;s Companion</span>
-        <div class="drawer-controls">
-          <button type="button" class="sanc-pill" id="font-dec-btn" title="Decrease Text Size">A−</button>
-          <button type="button" class="sanc-pill" id="font-inc-btn" title="Increase Text Size">A+</button>
-          <button type="button" class="sanc-pill" id="sanc-close-btn">EXIT ✕</button>
+    <aside class="companion-drawer">
+      <div class="companion-head">
+        <div class="companion-head-title">Curator's Companion</div>
+        <div class="companion-head-actions">
+          <button class="pill-btn" id="font-dec-btn" type="button">A-</button>
+          <button class="pill-btn" id="font-inc-btn" type="button">A+</button>
+          <button class="pill-btn" id="sanctuary-exit-btn" type="button">EXIT ×</button>
         </div>
       </div>
-
-      <div class="drawer-scroll">
-        <div class="drawer-meta-header">
-          <span class="drawer-year-meta" id="drawer-year-meta">A.D. 1857</span>
-          <h2 class="drawer-title-meta" id="drawer-title-meta">Exhibit Title</h2>
+      <div class="companion-body">
+        <div>
+          <div class="companion-eyebrow" id="comp-eyebrow"></div>
+          <h2 class="companion-title" id="comp-title"></h2>
         </div>
 
-        <div class="insight-card" id="card-insight">
-          <span class="insight-card-label">Personal Insight &amp; Recall Note</span>
-          <div class="insight-prose" id="drawer-insight-text"></div>
+        <div class="insight-card">
+          <div class="insight-card-label">Personal Insight &amp; Recall Note</div>
+          <div id="comp-insight" class="insight-prose"></div>
         </div>
 
-        <div class="insight-card" id="card-tags">
-          <span class="insight-card-label">Key Recall Motifs</span>
-          <div class="tag-cloud" id="drawer-tags"></div>
+        <div class="insight-card" id="comp-tags-card" style="display:none;">
+          <div class="insight-card-label">Key Recall Motifs</div>
+          <div id="comp-tags" class="tag-list"></div>
         </div>
 
-        <div class="insight-card" id="card-context">
-          <span class="insight-card-label">Historical Context</span>
-          <div class="insight-prose" id="drawer-context-text"></div>
+        <div class="insight-card" id="comp-context-card" style="display:none;">
+          <div class="insight-card-label">Historical Context</div>
+          <div id="comp-context" class="insight-prose"></div>
         </div>
       </div>
     </aside>
   </section>
 
-  <div class="quiet-toast" id="quiet-toast" aria-live="polite"></div>
-
   <script>
-    const FALLBACK_TIMELINE = [
-      { "id": "1757-plassey", "year": "1757", "chapter": "Company Ascendancy", "wing": "Wing I — Mercantile Conquest", "title": "Battle of Plassey on the Banks of the Bhagirathi", "aspect": "classic", "image": "assets/1757-plassey.jpg" },
-      { "id": "1765-allahabad", "year": "1765", "chapter": "The Diwani Charter", "wing": "Wing I — Mercantile Conquest", "title": "Treaty of Allahabad & Grant of Diwani Rights", "aspect": "wide", "image": "assets/1765-allahabad.jpg" },
-      { "id": "1855-santhal-hool", "year": "1855", "chapter": "Indigenous Uprisings", "wing": "Wing II — Subaltern & Great Revolt", "title": "Sidhu & Kanhu Murmu Leading the Santhal Hool", "aspect": "tall", "image": "assets/1855-santhal-hool.jpg" },
-      { "id": "1857-kunwar-singh", "year": "1857", "chapter": "First War of Independence", "wing": "Wing II — Subaltern & Great Revolt", "title": "Babu Veer Kunwar Singh at Arrah & Jagdishpur", "aspect": "classic", "image": "assets/1857-kunwar-singh.jpg" },
-      { "id": "1857-delhi-front", "year": "1857", "chapter": "First War of Independence", "wing": "Wing II — Subaltern & Great Revolt", "title": "The Delhi Front at Kashmiri Gate & Red Fort", "aspect": "wide", "image": "assets/1857-delhi-front.jpg" },
-      { "id": "1905-swadeshi", "year": "1905", "chapter": "Swadeshi Awakening", "wing": "Wing III — Mass Nationalist Awakening", "title": "Swadeshi Looms & Dawn Gatherings on the Hooghly", "aspect": "classic", "image": "assets/1905-swadeshi.jpg" },
-      { "id": "1930-dandi-march", "year": "1930", "chapter": "Civil Disobedience", "wing": "Wing III — Mass Nationalist Awakening", "title": "The Coastal Salt Satyagraha at Dandi", "aspect": "wide", "image": "assets/1930-dandi-march.jpg" },
-      { "id": "1942-quit-india", "year": "1942", "chapter": "Quit India Uprising", "wing": "Wing IV — Final Surge to Sovereignty", "title": "The Seven Student Martyrs at Patna Secretariat", "aspect": "classic", "image": "assets/1942-quit-india.jpg" }
-    ];
+    const corridor = document.getElementById("corridor");
+    const progressFill = document.getElementById("progress-fill");
+    const bottomRail = document.getElementById("bottom-rail");
+    const chapterWhisper = document.getElementById("chapter-whisper");
+    const chapterOverlay = document.getElementById("chapter-overlay");
+    const chapterList = document.getElementById("chapter-list");
+    const warpHud = document.getElementById("warp-hud");
+    const warpDirEl = document.getElementById("warp-dir");
+    const warpLabelEl = document.getElementById("warp-label");
+    const loupe = document.getElementById("optical-loupe");
 
-    let galleryExhibits = [];
-    let currentSanctuaryIndex = -1;
+    const sanctuary = document.getElementById("sanctuary");
+    const sanctuaryImg = document.getElementById("sanctuary-img");
+    const sanctuaryImgWrap = document.getElementById("sanctuary-img-wrap");
+    const loupeToggleBtn = document.getElementById("loupe-toggle-btn");
+    const loupeZoomBtn = document.getElementById("loupe-zoom-btn");
+
+    let allExhibits = [];
+    let visibleExhibits = [];
+    let activeChapter = "ALL";
+    let currentSanctuaryIdx = -1;
     let loupeEnabled = true;
-    let loupeZoomLevels = [2.6, 3.5, 4.5];
-    let loupeZoomIdx = 0;
+    const ZOOM_LEVELS = [2.6, 3.5, 4.5];
+    let zoomIdx = 0;
     let zKeyHeld = false;
-    let noteFontRem = 1.04;
+    let noteFontRem = 1.05;
+    let revealObserver = null;
 
-    function formatYearStamp(yearStr) {
-      const trimmed = String(yearStr || "").trim();
-      if (!trimmed) return "A.D. —";
-      if (/^(A\.?D\.?|B\.?C\.?)/i.test(trimmed)) return trimmed.toUpperCase();
-      return "A.D. " + trimmed;
-    }
-
-    /* Dual-Stream Cloudinary URL Helpers:
-       - Corridor: fast auto-AVIF/WebP (f_auto,q_auto:best,w_1400,c_limit) for zero-lag scrolling
-       - Sanctuary & Optical Loupe: 100% untouched original lossless file */
+    // --- Dual-Stream Cloudinary Helpers (Lossless Original vs Optimized Corridor) ---
     function getCorridorUrl(url) {
-      if (url && url.includes("res.cloudinary.com") && url.includes("/image/upload/") && !url.includes("/upload/f_auto")) {
-        return url.replace("/image/upload/", "/image/upload/f_auto,q_auto:best,w_1400,c_limit/");
+      if (!url) return "";
+      if (url.includes("res.cloudinary.com/") && url.includes("/upload/") && !url.includes("/upload/f_auto")) {
+        return url.replace("/upload/", "/upload/f_auto,q_auto:best,w_1400,c_limit/");
       }
       return url;
     }
-
     function getLosslessOriginalUrl(url) {
-      return url;
+      return url || "";
     }
 
-    function buildFallbackSvg(item) {
-      const yearText = formatYearStamp(item.year);
-      const titleText = String(item.title || "").slice(0, 40);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
-        <rect width="800" height="600" fill="#0c0b0e"/>
-        <circle cx="400" cy="270" r="90" fill="none" stroke="#d6b26d" stroke-opacity="0.3" stroke-width="1.5"/>
-        <text x="400" y="280" text-anchor="middle" fill="#d6b26d" font-family="Cinzel, Georgia, serif" font-size="34" letter-spacing="8">${yearText}</text>
-        <text x="400" y="440" text-anchor="middle" fill="#ede6d6" fill-opacity="0.8" font-family="Georgia, serif" font-size="18">${titleText}</text>
-      </svg>`;
-      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    // --- Smart Chapter Normalization (Keeps minor 1857 wording variants tidy) ---
+    function normalizeChapterName(raw) {
+      const clean = String(raw || "Archive").trim();
+      if (/^(the\s+)?(great\s+)?revolt\s+of\s+1857$/i.test(clean)) return "The Revolt of 1857";
+      return clean;
     }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const t = document.getElementById("quiet-toast");
-      if (!t) return;
-      t.textContent = msg;
-      t.classList.add("is-visible");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("is-visible"), 2000);
+    // --- Typewriter Stamp Animation ---
+    function typewrite(el, text, speed = 20) {
+      if (!el) return;
+      if (el.dataset.typed === text) return;
+      el.dataset.typed = text;
+      clearInterval(el._twTimer);
+      el.textContent = "";
+      let i = 0;
+      el._twTimer = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(el._twTimer);
+      }, speed);
     }
 
-    const loupeEl = document.getElementById("optical-loupe");
+    // --- Load Live timeline.json ---
+    async function loadExhibits() {
+      try {
+        const res = await fetch(`data/timeline.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to load timeline.json");
+        const data = await res.json();
+        allExhibits = Array.isArray(data) ? [...data] : [];
+      } catch {
+        const cached = localStorage.getItem("virasat_timeline_cache");
+        allExhibits = cached ? JSON.parse(cached) : [];
+      }
+      buildChapterIndex();
+      applyChapterFilter("ALL");
+    }
 
-    function updateLoupeAt(imgEl, clientX, clientY) {
-      if (!imgEl || !loupeEl) return;
-      const rect = imgEl.getBoundingClientRect();
+    // --- Chapter Index Drawer ---
+    function buildChapterIndex() {
+      const map = new Map();
+      allExhibits.forEach(item => {
+        const ch = normalizeChapterName(item.chapter);
+        if (!map.has(ch)) map.set(ch, { name: ch, count: 0, years: [] });
+        const entry = map.get(ch);
+        entry.count++;
+        const yr = parseInt(item.year, 10);
+        if (!isNaN(yr)) entry.years.push(yr);
+      });
+
+      chapterList.innerHTML = "";
+
+      const makeBtn = (key, label, meta, count) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chapter-btn" + (activeChapter === key ? " active" : "");
+        btn.innerHTML = `
+          <div>
+            <div class="chapter-btn-name">${label}</div>
+            <div class="chapter-btn-meta">${meta}</div>
+          </div>
+          <span class="chapter-btn-count">${count}</span>
+        `;
+        btn.addEventListener("click", () => {
+          applyChapterFilter(key);
+          closeChapterOverlay();
+        });
+        return btn;
+      };
+
+      const allYears = allExhibits.map(x => parseInt(x.year, 10)).filter(n => !isNaN(n));
+      const allSpan = allYears.length ? `A.D. ${Math.min(...allYears)} – ${Math.max(...allYears)}` : "Full Chronological Corridor";
+      chapterList.appendChild(makeBtn("ALL", "All Exhibits", allSpan, allExhibits.length));
+
+      map.forEach(entry => {
+        const minY = entry.years.length ? Math.min(...entry.years) : "";
+        const maxY = entry.years.length ? Math.max(...entry.years) : "";
+        const span = minY ? (minY === maxY ? `A.D. ${minY}` : `A.D. ${minY} – ${maxY}`) : "Curated Wing";
+        chapterList.appendChild(makeBtn(entry.name, entry.name, span, entry.count));
+      });
+    }
+
+    function applyChapterFilter(chapterKey) {
+      activeChapter = chapterKey;
+      visibleExhibits = chapterKey === "ALL"
+        ? [...allExhibits]
+        : allExhibits.filter(item => normalizeChapterName(item.chapter) === chapterKey);
+
+      const label = chapterKey === "ALL" ? "All Exhibits" : chapterKey;
+      chapterWhisper.textContent = `${label} · ${visibleExhibits.length}`;
+      buildChapterIndex();
+      renderCorridor();
+      corridor.scrollLeft = 0;
+      updateProgress();
+    }
+
+    function openChapterOverlay() {
+      chapterOverlay.classList.add("open");
+    }
+    function closeChapterOverlay() {
+      chapterOverlay.classList.remove("open");
+    }
+    chapterWhisper.addEventListener("click", openChapterOverlay);
+    document.getElementById("chapter-close-btn").addEventListener("click", closeChapterOverlay);
+    chapterOverlay.addEventListener("click", e => {
+      if (e.target === chapterOverlay) closeChapterOverlay();
+    });
+
+    // --- Render Corridor ---
+    function renderCorridor() {
+      if (revealObserver) revealObserver.disconnect();
+      corridor.innerHTML = "";
+
+      visibleExhibits.forEach((item, idx) => {
+        const fig = document.createElement("article");
+        fig.className = "exhibit";
+        fig.dataset.aspect = item.aspect || "classic";
+        fig.dataset.index = idx;
+
+        const corrUrl = getCorridorUrl(item.image);
+        const origUrl = getLosslessOriginalUrl(item.image);
+
+        fig.innerHTML = `
+          <div class="art-stage">
+            <div class="art-frame">
+              <img class="art-img" src="${corrUrl}" alt="${item.title || ''}" loading="lazy" decoding="async" />
+              <div class="art-fallback">
+                <div class="art-fallback-ring">A.D. ${item.year || ''}</div>
+                <div class="art-fallback-title">${item.title || ''}</div>
+              </div>
+            </div>
+            <div class="art-reflection">
+              <img src="${corrUrl}" alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="inscription">
+            <div class="year-stamp"></div>
+            <div class="title-stamp"></div>
+          </div>
+        `;
+
+        const imgEl = fig.querySelector(".art-img");
+        const reflImg = fig.querySelector(".art-reflection img");
+        const fallback = fig.querySelector(".art-fallback");
+        const artStage = fig.querySelector(".art-stage");
+        const yrEl = fig.querySelector(".year-stamp");
+        const titleEl = fig.querySelector(".title-stamp");
+
+        imgEl.addEventListener("error", () => {
+          imgEl.style.display = "none";
+          reflImg.style.display = "none";
+          fallback.classList.add("visible");
+        });
+
+        // Desktop Cinema Focus + Typewriter Trigger
+        fig.addEventListener("mouseenter", () => {
+          corridor.classList.add("has-hover");
+          fig.classList.add("is-hovered");
+          typewrite(yrEl, `A.D. ${item.year || ""}`, 24);
+          typewrite(titleEl, item.title || "", 15);
+        });
+        fig.addEventListener("mouseleave", () => {
+          fig.classList.remove("is-hovered");
+          if (!corridor.querySelector(".exhibit.is-hovered")) {
+            corridor.classList.remove("has-hover");
+          }
+          if (zKeyHeld) hideLoupe();
+        });
+
+        // Corridor Z-Key High-Res Loupe
+        artStage.addEventListener("mousemove", e => {
+          if (zKeyHeld) positionLoupe(e.clientX, e.clientY, imgEl, origUrl);
+        });
+
+        // Double-Click (Desktop) & Double-Tap (Mobile) -> Open Sanctuary
+        artStage.addEventListener("dblclick", e => {
+          e.preventDefault();
+          openSanctuary(idx);
+        });
+        let lastTap = 0;
+        artStage.addEventListener("touchend", e => {
+          const now = Date.now();
+          if (now - lastTap < 310 && now - lastTap > 40) {
+            e.preventDefault();
+            openSanctuary(idx);
+          }
+          lastTap = now;
+        });
+
+        corridor.appendChild(fig);
+      });
+
+      // IntersectionObserver for automatic typewriter reveal as exhibits enter view
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.dataset.index);
+            const item = visibleExhibits[idx];
+            if (!item) return;
+            typewrite(entry.target.querySelector(".year-stamp"), `A.D. ${item.year || ""}`, 24);
+            typewrite(entry.target.querySelector(".title-stamp"), item.title || "", 15);
+          }
+        });
+      }, { root: corridor, threshold: 0.35 });
+
+      corridor.querySelectorAll(".exhibit").forEach(el => revealObserver.observe(el));
+    }
+
+    // --- Progress & Active Center Exhibit Detection ---
+    function updateProgress() {
+      const maxScroll = Math.max(1, corridor.scrollWidth - corridor.clientWidth);
+      const pct = Math.min(100, Math.max(0, (corridor.scrollLeft / maxScroll) * 100));
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function getCenteredExhibit() {
+      const centerX = window.innerWidth / 2;
+      let best = null, bestDist = Infinity;
+      corridor.querySelectorAll(".exhibit").forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const dist = Math.abs((rect.left + rect.width / 2) - centerX);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = visibleExhibits[Number(el.dataset.index)];
+        }
+      });
+      return best;
+    }
+
+    corridor.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+
+    // --- Wheel deltaY -> Horizontal Scroll + Click-and-Drag Inertia ---
+    corridor.addEventListener("wheel", e => {
+      if (sanctuary.classList.contains("open") || chapterOverlay.classList.contains("open")) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        corridor.scrollLeft += e.deltaY * 1.15;
+      }
+    }, { passive: false });
+
+    let isDragging = false, dragStartX = 0, dragStartScroll = 0, dragVel = 0, lastDragX = 0, inertiaRaf = null;
+    corridor.addEventListener("mousedown", e => {
+      if (e.button !== 0 || sanctuary.classList.contains("open")) return;
+      isDragging = true;
+      corridor.classList.add("dragging");
+      dragStartX = lastDragX = e.clientX;
+      dragStartScroll = corridor.scrollLeft;
+      dragVel = 0;
+      cancelAnimationFrame(inertiaRaf);
+    });
+    window.addEventListener("mousemove", e => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastDragX;
+      lastDragX = e.clientX;
+      dragVel = dx;
+      corridor.scrollLeft = dragStartScroll - (e.clientX - dragStartX);
+    });
+    window.addEventListener("mouseup", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      corridor.classList.remove("dragging");
+      const coast = () => {
+        if (Math.abs(dragVel) < 0.4) return;
+        corridor.scrollLeft -= dragVel;
+        dragVel *= 0.92;
+        inertiaRaf = requestAnimationFrame(coast);
+      };
+      inertiaRaf = requestAnimationFrame(coast);
+    });
+
+    // ============================================================
+    // INVISIBLE BOTTOM HOLD-TO-WARP & SCRUBBER (Zero Buttons!)
+    // - Hold left/right bottom edge -> accelerates smoothly
+    // - Hold & drag horizontally -> scrubs/teleports directly
+    // ============================================================
+    let warpActive = false;
+    let warpMode = "idle"; // "hold" | "scrub"
+    let warpHoldTimer = null;
+    let warpRaf = null;
+    let warpStartX = 0;
+    let warpDirection = 0;
+    let warpSpeed = 0;
+
+    function updateWarpHud(dirLabel) {
+      const centered = getCenteredExhibit();
+      warpDirEl.textContent = dirLabel;
+      warpLabelEl.textContent = centered ? `A.D. ${centered.year} · ${centered.title}` : "";
+    }
+
+    function startHoldWarp(clientX) {
+      warpMode = "hold";
+      warpDirection = clientX >= window.innerWidth / 2 ? 1 : -1;
+      warpSpeed = 10;
+      bottomRail.classList.add("warping");
+      chapterWhisper.classList.add("hidden-during-warp");
+      warpHud.classList.add("visible");
+
+      // Temporarily disable scroll-snap on mobile for buttery warp
+      corridor.style.scrollSnapType = "none";
+
+      const tick = () => {
+        if (!warpActive || warpMode !== "hold") return;
+        warpSpeed = Math.min(46, warpSpeed + 0.65);
+        corridor.scrollLeft += warpDirection * warpSpeed;
+        updateWarpHud(warpDirection > 0 ? "Warping »" : "« Rewinding");
+        warpRaf = requestAnimationFrame(tick);
+      };
+      warpRaf = requestAnimationFrame(tick);
+    }
+
+    function scrubToClientX(clientX) {
+      const ratio = Math.min(1, Math.max(0, clientX / window.innerWidth));
+      const maxScroll = Math.max(0, corridor.scrollWidth - corridor.clientWidth);
+      corridor.scrollLeft = ratio * maxScroll;
+      updateWarpHud("Scrub");
+    }
+
+    function stopWarp() {
+      clearTimeout(warpHoldTimer);
+      cancelAnimationFrame(warpRaf);
+      const releaseVel = warpMode === "hold" ? warpDirection * (warpSpeed * 0.45) : 0;
+      warpActive = false;
+      warpMode = "idle";
+      bottomRail.classList.remove("warping");
+      warpHud.classList.remove("visible");
+      chapterWhisper.classList.remove("hidden-during-warp");
+
+      if (Math.abs(releaseVel) > 1) {
+        let v = releaseVel;
+        const glide = () => {
+          if (Math.abs(v) < 0.6) {
+            corridor.style.scrollSnapType = "";
+            return;
+          }
+          corridor.scrollLeft += v;
+          v *= 0.88;
+          requestAnimationFrame(glide);
+        };
+        requestAnimationFrame(glide);
+      } else {
+        corridor.style.scrollSnapType = "";
+      }
+    }
+
+    bottomRail.addEventListener("pointerdown", e => {
+      if (sanctuary.classList.contains("open") || chapterOverlay.classList.contains("open")) return;
+      warpActive = true;
+      warpStartX = e.clientX;
+      warpMode = "idle";
+      bottomRail.setPointerCapture(e.pointerId);
+      warpHoldTimer = setTimeout(() => {
+        if (warpActive && warpMode === "idle") startHoldWarp(warpStartX);
+      }, 210);
+    });
+
+    bottomRail.addEventListener("pointermove", e => {
+      if (!warpActive) return;
+      if (Math.abs(e.clientX - warpStartX) > 14) {
+        clearTimeout(warpHoldTimer);
+        cancelAnimationFrame(warpRaf);
+        warpMode = "scrub";
+        corridor.style.scrollSnapType = "none";
+        bottomRail.classList.add("warping");
+        chapterWhisper.classList.add("hidden-during-warp");
+        warpHud.classList.add("visible");
+        scrubToClientX(e.clientX);
+      }
+    });
+
+    bottomRail.addEventListener("pointerup", e => {
+      if (!warpActive) return;
+      if (warpMode === "idle") {
+        // Quick tap on hairline jumps smoothly to that position
+        const ratio = Math.min(1, Math.max(0, e.clientX / window.innerWidth));
+        const maxScroll = Math.max(0, corridor.scrollWidth - corridor.clientWidth);
+        corridor.scrollTo({ left: ratio * maxScroll, behavior: "smooth" });
+      }
+      stopWarp();
+    });
+    bottomRail.addEventListener("pointercancel", stopWarp);
+
+    // ============================================================
+    // HIGH-RES OPTICAL LOUPE
+    // ============================================================
+    function positionLoupe(clientX, clientY, targetImg, highResUrl) {
+      const rect = targetImg.getBoundingClientRect();
       if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
-        loupeEl.classList.remove("is-active");
+        hideLoupe();
         return;
       }
+      const zoom = ZOOM_LEVELS[zoomIdx];
+      const relX = (clientX - rect.left) / rect.width;
+      const relY = (clientY - rect.top) / rect.height;
 
-      const zoom = loupeZoomLevels[loupeZoomIdx];
-      const relX = clientX - rect.left;
-      const relY = clientY - rect.top;
-      const loupeW = loupeEl.offsetWidth || 196;
-      const loupeH = loupeEl.offsetHeight || 196;
-      const fullResUrl = imgEl.dataset.fullSrc || imgEl.currentSrc || imgEl.src;
-
-      loupeEl.style.left = `${clientX}px`;
-      loupeEl.style.top = `${clientY}px`;
-      loupeEl.style.backgroundImage = `url("${fullResUrl}")`;
-      loupeEl.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
-      loupeEl.style.backgroundPosition = `${-(relX * zoom - loupeW / 2)}px ${-(relY * zoom - loupeH / 2)}px`;
-      loupeEl.classList.add("is-active");
+      loupe.style.display = "block";
+      loupe.style.left = `${clientX}px`;
+      loupe.style.top = `${clientY}px`;
+      loupe.style.backgroundImage = `url("${highResUrl}")`;
+      loupe.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+      loupe.style.backgroundPosition = `${-(relX * rect.width * zoom - loupe.offsetWidth / 2)}px ${-(relY * rect.height * zoom - loupe.offsetHeight / 2)}px`;
     }
-
     function hideLoupe() {
-      if (loupeEl) loupeEl.classList.remove("is-active");
+      loupe.style.display = "none";
     }
 
-    const activeTimers = new WeakMap();
-    function playTypewriter(bay, yearText, titleText) {
-      const yearEl = bay.querySelector(".year-stamp");
-      const titleEl = bay.querySelector(".title-stamp");
-      if (!yearEl || !titleEl) return;
+    // ============================================================
+    // DOUBLE-CLICK SANCTUARY + CURATOR'S COMPANION DRAWER
+    // ============================================================
+    function openSanctuary(idx) {
+      if (idx < 0 || idx >= visibleExhibits.length) return;
+      currentSanctuaryIdx = idx;
+      const item = visibleExhibits[idx];
+      const origUrl = getLosslessOriginalUrl(item.image);
 
-      const prev = activeTimers.get(bay);
-      if (prev) { clearTimeout(prev.t1); clearTimeout(prev.t2); }
+      sanctuaryImg.src = origUrl;
+      sanctuaryImg.alt = item.title || "";
+      document.getElementById("comp-eyebrow").textContent = `A.D. ${item.year || ""} · ${item.chapter || ""}`;
+      document.getElementById("comp-title").textContent = item.title || "";
 
-      yearEl.textContent = "";
-      titleEl.textContent = "";
-      yearEl.classList.add("tw-cursor");
-      titleEl.classList.remove("tw-cursor");
-
-      let yIdx = 0, tIdx = 0;
-      const state = { t1: null, t2: null };
-      activeTimers.set(bay, state);
-
-      function stepYear() {
-        if (yIdx < yearText.length) {
-          yearEl.textContent += yearText.charAt(yIdx++);
-          state.t1 = setTimeout(stepYear, 30);
-        } else {
-          yearEl.classList.remove("tw-cursor");
-          titleEl.classList.add("tw-cursor");
-          state.t2 = setTimeout(stepTitle, 55);
-        }
-      }
-
-      function stepTitle() {
-        if (tIdx < titleText.length) {
-          titleEl.textContent += titleText.charAt(tIdx++);
-          state.t2 = setTimeout(stepTitle, 20);
-        } else {
-          setTimeout(() => titleEl.classList.remove("tw-cursor"), 600);
-        }
-      }
-      stepYear();
-    }
-
-    function openSanctuary(index) {
-      if (index < 0 || index >= galleryExhibits.length) return;
-      currentSanctuaryIndex = index;
-      const item = galleryExhibits[index];
-
-      const overlay = document.getElementById("sanctuary-overlay");
-      const corridor = document.getElementById("corridor");
-      const sancImg = document.getElementById("sanctuary-art-img");
-
-      const originalUrl = getLosslessOriginalUrl(item.image) || buildFallbackSvg(item);
-      sancImg.src = originalUrl;
-      sancImg.dataset.fullSrc = originalUrl;
-      sancImg.alt = item.title || "Historical Exhibit";
-      sancImg.onerror = () => { sancImg.src = buildFallbackSvg(item); };
-
-      const chapterSuffix = item.chapter ? ` · ${item.chapter}` : "";
-      document.getElementById("drawer-year-meta").textContent = `${formatYearStamp(item.year)}${chapterSuffix}`;
-      document.getElementById("drawer-title-meta").textContent = item.title || "";
-
-      const insightEl = document.getElementById("drawer-insight-text");
+      const insightEl = document.getElementById("comp-insight");
       if (item.insight && item.insight.trim()) {
         insightEl.className = "insight-prose";
         insightEl.textContent = item.insight.trim();
@@ -748,27 +1189,17 @@
         insightEl.textContent = "No personal curator insight recorded yet. Add your note anytime in Curator Studio.";
       }
 
-      const tagsCard = document.getElementById("card-tags");
-      const tagsWrap = document.getElementById("drawer-tags");
-      const tagsList = Array.isArray(item.tags)
-        ? item.tags.filter(Boolean)
-        : (typeof item.tags === "string" ? item.tags.split(",").map(s => s.trim()).filter(Boolean) : []);
-
-      tagsWrap.innerHTML = "";
-      if (tagsList.length > 0) {
+      const tagsCard = document.getElementById("comp-tags-card");
+      const tagsEl = document.getElementById("comp-tags");
+      if (Array.isArray(item.tags) && item.tags.length) {
         tagsCard.style.display = "block";
-        tagsList.forEach(tag => {
-          const span = document.createElement("span");
-          span.className = "motif-tag";
-          span.textContent = tag;
-          tagsWrap.appendChild(span);
-        });
+        tagsEl.innerHTML = item.tags.map(t => `<span class="tag-pill">${t}</span>`).join("");
       } else {
         tagsCard.style.display = "none";
       }
 
-      const ctxCard = document.getElementById("card-context");
-      const ctxEl = document.getElementById("drawer-context-text");
+      const ctxCard = document.getElementById("comp-context-card");
+      const ctxEl = document.getElementById("comp-context");
       if (item.context && item.context.trim()) {
         ctxCard.style.display = "block";
         ctxEl.textContent = item.context.trim();
@@ -776,374 +1207,102 @@
         ctxCard.style.display = "none";
       }
 
-      overlay.classList.add("is-open");
-      overlay.setAttribute("aria-hidden", "false");
-      corridor.classList.add("is-blurred");
-      hideLoupe();
+      sanctuary.classList.add("open");
+      updateLoupeButtons();
     }
 
     function closeSanctuary() {
-      const overlay = document.getElementById("sanctuary-overlay");
-      const corridor = document.getElementById("corridor");
-      overlay.classList.remove("is-open");
-      overlay.setAttribute("aria-hidden", "true");
-      corridor.classList.remove("is-blurred");
-      currentSanctuaryIndex = -1;
+      sanctuary.classList.remove("open");
       hideLoupe();
     }
 
-    async function loadTimelineData() {
-      try {
-        const response = await fetch("data/timeline.json", { cache: "no-store" });
-        if (response.ok) {
-          const json = await response.json();
-          if (Array.isArray(json) && json.length > 0) return json;
-        }
-      } catch (err) {}
-
-      try {
-        const cached = localStorage.getItem("virasat_timeline_cache");
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-
-      return FALLBACK_TIMELINE;
+    function updateLoupeButtons() {
+      const z = ZOOM_LEVELS[zoomIdx];
+      loupeToggleBtn.textContent = loupeEnabled ? `Loupe: ON (${z}×)` : "Loupe: OFF";
+      loupeToggleBtn.classList.toggle("active", loupeEnabled);
+      loupeZoomBtn.textContent = `Zoom: ${z}×`;
     }
 
-    function renderCorridor(exhibits) {
-      const corridor = document.getElementById("corridor");
-      if (!corridor) return;
-
-      galleryExhibits = [...exhibits];
-      corridor.innerHTML = "";
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const bay = entry.target;
-              if (!bay.dataset.typedOnce) {
-                bay.dataset.typedOnce = "true";
-                playTypewriter(bay, bay.dataset.yearText, bay.dataset.titleText);
-              }
-            }
-          });
-        },
-        { root: corridor, threshold: 0.3 }
-      );
-
-      galleryExhibits.forEach((item, index) => {
-        const bay = document.createElement("article");
-        bay.className = "exhibit-item";
-        bay.dataset.id = item.id || ("item-" + index);
-        const formattedYear = formatYearStamp(item.year);
-        const formattedTitle = item.title || "";
-        bay.dataset.yearText = formattedYear;
-        bay.dataset.titleText = formattedTitle;
-
-        const aspectKey = ["wide", "tall", "classic"].includes(item.aspect) ? item.aspect : "classic";
-        const canvasWrap = document.createElement("div");
-        canvasWrap.className = `canvas-wrap aspect-${aspectKey}`;
-
-        const corridorSrc = getCorridorUrl(item.image) || buildFallbackSvg(item);
-        const fullSrc = getLosslessOriginalUrl(item.image) || corridorSrc;
-
-        const img = document.createElement("img");
-        img.className = "canvas-image";
-        img.src = corridorSrc;
-        img.dataset.fullSrc = fullSrc;
-        img.alt = formattedTitle || "Historical Artwork";
-        img.loading = index < 4 ? "eager" : "lazy";
-        img.decoding = "async";
-        img.draggable = false;
-
-        canvasWrap.appendChild(img);
-
-        const labelBox = document.createElement("div");
-        labelBox.className = "exhibit-label";
-
-        const yearEl = document.createElement("span");
-        yearEl.className = "year-stamp";
-
-        const titleEl = document.createElement("h2");
-        titleEl.className = "title-stamp";
-
-        labelBox.appendChild(yearEl);
-        labelBox.appendChild(titleEl);
-
-        const reflection = document.createElement("div");
-        reflection.className = "floor-reflection";
-        reflection.setAttribute("aria-hidden", "true");
-
-        const reflImg = document.createElement("img");
-        reflImg.className = "reflection-img";
-        reflImg.src = corridorSrc;
-        reflImg.loading = "lazy";
-        reflImg.alt = "";
-        reflImg.draggable = false;
-
-        img.addEventListener("error", function () {
-          const fallback = buildFallbackSvg(item);
-          if (img.src !== fallback) {
-            img.src = fallback;
-            reflImg.src = fallback;
-          }
-        });
-
-        reflection.appendChild(reflImg);
-
-        bay.appendChild(canvasWrap);
-        bay.appendChild(labelBox);
-        bay.appendChild(reflection);
-
-        const activateFocus = () => {
-          corridor.classList.add("cinema-active");
-          corridor.querySelectorAll(".exhibit-item").forEach((b) => b.classList.remove("is-focused"));
-          bay.classList.add("is-focused");
-          playTypewriter(bay, formattedYear, formattedTitle);
-        };
-
-        const releaseFocus = () => {
-          bay.classList.remove("is-focused");
-          if (!corridor.querySelector(".exhibit-item.is-focused")) {
-            corridor.classList.remove("cinema-active");
-          }
-          hideLoupe();
-        };
-
-        bay.addEventListener("mouseenter", activateFocus);
-        bay.addEventListener("mouseleave", releaseFocus);
-
-        canvasWrap.addEventListener("mousemove", (e) => {
-          if (zKeyHeld && currentSanctuaryIndex === -1) {
-            updateLoupeAt(img, e.clientX, e.clientY);
-          } else if (currentSanctuaryIndex === -1) {
-            hideLoupe();
-          }
-        });
-
-        canvasWrap.addEventListener("dblclick", (e) => {
-          e.preventDefault();
-          openSanctuary(index);
-        });
-
-        let lastTapTime = 0;
-        canvasWrap.addEventListener("click", () => {
-          if (hasMovedDuringDrag) return;
-          const now = Date.now();
-          if (now - lastTapTime < 340) {
-            lastTapTime = 0;
-            openSanctuary(index);
-            return;
-          }
-          lastTapTime = now;
-          const bayCenter = bay.offsetLeft + bay.offsetWidth / 2;
-          const target = bayCenter - corridor.clientWidth / 2;
-          setTargetScroll(target);
-        });
-
-        corridor.appendChild(bay);
-        observer.observe(bay);
-      });
-
-      updateProgress();
-    }
-
-    let targetScroll = 0, currentScroll = 0, rafId = null;
-    let isDragging = false, hasMovedDuringDrag = false;
-    let dragStartX = 0, dragScrollStart = 0, lastDragX = 0, dragVelocity = 0;
-
-    function clamp(val, corridor) {
-      const maxScroll = Math.max(0, corridor.scrollWidth - corridor.clientWidth);
-      return Math.max(0, Math.min(maxScroll, val));
-    }
-
-    function updateProgress() {
-      const corridor = document.getElementById("corridor");
-      const bar = document.getElementById("corridor-bar");
-      if (!corridor || !bar) return;
-      const maxScroll = Math.max(1, corridor.scrollWidth - corridor.clientWidth);
-      const pct = Math.min(100, Math.max(0, (corridor.scrollLeft / maxScroll) * 100));
-      bar.style.width = pct.toFixed(2) + "%";
-    }
-
-    function stepScroll() {
-      const corridor = document.getElementById("corridor");
-      if (!corridor) return;
-      const diff = targetScroll - currentScroll;
-      if (Math.abs(diff) > 0.4) {
-        currentScroll += diff * 0.14;
-        corridor.scrollLeft = currentScroll;
-        updateProgress();
-        rafId = requestAnimationFrame(stepScroll);
-      } else {
-        currentScroll = targetScroll;
-        corridor.scrollLeft = targetScroll;
-        updateProgress();
-        rafId = null;
-      }
-    }
-
-    function setTargetScroll(nextScroll) {
-      const corridor = document.getElementById("corridor");
-      if (!corridor) return;
-      if (!rafId) currentScroll = corridor.scrollLeft;
-      targetScroll = clamp(nextScroll, corridor);
-      if (!rafId) rafId = requestAnimationFrame(stepScroll);
-    }
-
-    function setupControls() {
-      const corridor = document.getElementById("corridor");
-      const sancFrame = document.getElementById("sanctuary-art-frame");
-      const sancImg = document.getElementById("sanctuary-art-img");
-      const loupeToggleBtn = document.getElementById("loupe-toggle-btn");
-      const loupeZoomBtn = document.getElementById("loupe-zoom-btn");
-
-      window.addEventListener("wheel", (e) => {
-        if (currentSanctuaryIndex !== -1) return;
-        e.preventDefault();
-        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        if (!rafId) { currentScroll = corridor.scrollLeft; targetScroll = corridor.scrollLeft; }
-        setTargetScroll(targetScroll + delta * 1.35);
-      }, { passive: false });
-
-      sancFrame.addEventListener("mousemove", (e) => {
-        if (loupeEnabled) updateLoupeAt(sancImg, e.clientX, e.clientY);
-      });
-      sancFrame.addEventListener("mouseleave", hideLoupe);
-      sancFrame.addEventListener("touchmove", (e) => {
-        if (!loupeEnabled || !e.touches.length) return;
-        e.preventDefault();
-        updateLoupeAt(sancImg, e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: false });
-      sancFrame.addEventListener("touchend", hideLoupe);
-
-      function syncLoupeLabels() {
-        const z = loupeZoomLevels[loupeZoomIdx];
-        loupeToggleBtn.textContent = loupeEnabled ? `Loupe: ON (${z}×)` : "Loupe: OFF";
-        loupeToggleBtn.classList.toggle("is-active", loupeEnabled);
-        loupeZoomBtn.textContent = `Zoom: ${z}×`;
-        if (!loupeEnabled) hideLoupe();
-      }
-
-      loupeToggleBtn.addEventListener("click", () => {
-        loupeEnabled = !loupeEnabled;
-        syncLoupeLabels();
-      });
-
-      loupeZoomBtn.addEventListener("click", () => {
-        loupeZoomIdx = (loupeZoomIdx + 1) % loupeZoomLevels.length;
-        syncLoupeLabels();
-      });
-
-      document.getElementById("sanc-prev-btn").addEventListener("click", () => {
-        if (currentSanctuaryIndex > 0) openSanctuary(currentSanctuaryIndex - 1);
-      });
-      document.getElementById("sanc-next-btn").addEventListener("click", () => {
-        if (currentSanctuaryIndex < galleryExhibits.length - 1) openSanctuary(currentSanctuaryIndex + 1);
-      });
-      document.getElementById("sanc-close-btn").addEventListener("click", closeSanctuary);
-
-      document.getElementById("sanctuary-stage").addEventListener("click", (e) => {
-        if (e.target.id === "sanctuary-stage") closeSanctuary();
-      });
-
-      document.getElementById("font-dec-btn").addEventListener("click", () => {
-        noteFontRem = Math.max(0.86, +(noteFontRem - 0.08).toFixed(2));
-        document.documentElement.style.setProperty("--note-font-size", `${noteFontRem}rem`);
-      });
-      document.getElementById("font-inc-btn").addEventListener("click", () => {
-        noteFontRem = Math.min(1.42, +(noteFontRem + 0.08).toFixed(2));
-        document.documentElement.style.setProperty("--note-font-size", `${noteFontRem}rem`);
-      });
-
-      corridor.addEventListener("mousedown", (e) => {
-        isDragging = true;
-        hasMovedDuringDrag = false;
-        corridor.classList.add("is-dragging");
-        dragStartX = e.pageX;
-        lastDragX = e.pageX;
-        dragVelocity = 0;
-        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-        dragScrollStart = corridor.scrollLeft;
-        currentScroll = corridor.scrollLeft;
-        targetScroll = corridor.scrollLeft;
-      });
-
-      window.addEventListener("mousemove", (e) => {
-        if (!isDragging) return;
-        const dx = e.pageX - lastDragX;
-        dragVelocity = dx;
-        lastDragX = e.pageX;
-        const total = dragStartX - e.pageX;
-        if (Math.abs(total) > 4) hasMovedDuringDrag = true;
-        corridor.scrollLeft = clamp(dragScrollStart + total * 1.2, corridor);
-        currentScroll = corridor.scrollLeft;
-        targetScroll = corridor.scrollLeft;
-        updateProgress();
-      });
-
-      window.addEventListener("mouseup", () => {
-        if (!isDragging) return;
-        isDragging = false;
-        corridor.classList.remove("is-dragging");
-        if (Math.abs(dragVelocity) > 2) setTargetScroll(corridor.scrollLeft - dragVelocity * 8);
-      });
-
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && currentSanctuaryIndex !== -1) {
-          closeSanctuary();
-          return;
-        }
-        if (currentSanctuaryIndex !== -1) {
-          if (e.key === "ArrowRight" && currentSanctuaryIndex < galleryExhibits.length - 1) {
-            e.preventDefault();
-            openSanctuary(currentSanctuaryIndex + 1);
-          } else if (e.key === "ArrowLeft" && currentSanctuaryIndex > 0) {
-            e.preventDefault();
-            openSanctuary(currentSanctuaryIndex - 1);
-          }
-          return;
-        }
-
-        if (e.key === "ArrowRight") {
-          e.preventDefault();
-          setTargetScroll((rafId ? targetScroll : corridor.scrollLeft) + 420);
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          setTargetScroll((rafId ? targetScroll : corridor.scrollLeft) - 420);
-        } else if (e.key.toLowerCase() === "r") {
-          document.body.classList.toggle("recall-mode");
-          const on = document.body.classList.contains("recall-mode");
-          showToast(on ? "Recall Mode: ON (Hover to Reveal)" : "Recall Mode: OFF");
-        } else if (e.key.toLowerCase() === "z") {
-          zKeyHeld = true;
-        }
-      });
-
-      window.addEventListener("keyup", (e) => {
-        if (e.key.toLowerCase() === "z") {
-          zKeyHeld = false;
-          if (currentSanctuaryIndex === -1) hideLoupe();
-        }
-      });
-
-      corridor.addEventListener("scroll", () => {
-        if (!rafId && !isDragging) {
-          currentScroll = corridor.scrollLeft;
-          targetScroll = corridor.scrollLeft;
-        }
-        updateProgress();
-      });
-    }
-
-    window.addEventListener("DOMContentLoaded", async () => {
-      setupControls();
-      const exhibits = await loadTimelineData();
-      renderCorridor(exhibits);
+    loupeToggleBtn.addEventListener("click", () => {
+      loupeEnabled = !loupeEnabled;
+      if (!loupeEnabled) hideLoupe();
+      updateLoupeButtons();
     });
+    loupeZoomBtn.addEventListener("click", () => {
+      zoomIdx = (zoomIdx + 1) % ZOOM_LEVELS.length;
+      updateLoupeButtons();
+    });
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      if (visibleExhibits.length) openSanctuary((currentSanctuaryIdx - 1 + visibleExhibits.length) % visibleExhibits.length);
+    });
+    document.getElementById("next-btn").addEventListener("click", () => {
+      if (visibleExhibits.length) openSanctuary((currentSanctuaryIdx + 1) % visibleExhibits.length);
+    });
+    document.getElementById("sanctuary-exit-btn").addEventListener("click", closeSanctuary);
+    document.getElementById("sanctuary-stage").addEventListener("click", e => {
+      if (e.target === document.getElementById("sanctuary-stage")) closeSanctuary();
+    });
+
+    // Font Size Controls (A- / A+)
+    document.getElementById("font-dec-btn").addEventListener("click", () => {
+      noteFontRem = Math.max(0.85, +(noteFontRem - 0.1).toFixed(2));
+      document.documentElement.style.setProperty("--note-size", `${noteFontRem}rem`);
+    });
+    document.getElementById("font-inc-btn").addEventListener("click", () => {
+      noteFontRem = Math.min(1.45, +(noteFontRem + 0.1).toFixed(2));
+      document.documentElement.style.setProperty("--note-size", `${noteFontRem}rem`);
+    });
+
+    // Sanctuary Loupe (Mouse + Touch Move)
+    sanctuaryImgWrap.addEventListener("mousemove", e => {
+      if (!loupeEnabled || currentSanctuaryIdx < 0) return;
+      positionLoupe(e.clientX, e.clientY, sanctuaryImg, getLosslessOriginalUrl(visibleExhibits[currentSanctuaryIdx].image));
+    });
+    sanctuaryImgWrap.addEventListener("mouseleave", hideLoupe);
+
+    sanctuaryImgWrap.addEventListener("touchmove", e => {
+      if (!loupeEnabled || currentSanctuaryIdx < 0 || !e.touches[0]) return;
+      e.preventDefault();
+      const t = e.touches[0];
+      positionLoupe(t.clientX, t.clientY - 40, sanctuaryImg, getLosslessOriginalUrl(visibleExhibits[currentSanctuaryIdx].image));
+    }, { passive: false });
+    sanctuaryImgWrap.addEventListener("touchend", hideLoupe);
+
+    // ============================================================
+    // KEYBOARD SHORTCUTS
+    // ============================================================
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (chapterOverlay.classList.contains("open")) closeChapterOverlay();
+        else if (sanctuary.classList.contains("open")) closeSanctuary();
+      } else if (e.key === "ArrowRight") {
+        if (sanctuary.classList.contains("open") && visibleExhibits.length) {
+          openSanctuary((currentSanctuaryIdx + 1) % visibleExhibits.length);
+        } else if (!chapterOverlay.classList.contains("open")) {
+          corridor.scrollBy({ left: window.innerWidth * 0.55, behavior: "smooth" });
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (sanctuary.classList.contains("open") && visibleExhibits.length) {
+          openSanctuary((currentSanctuaryIdx - 1 + visibleExhibits.length) % visibleExhibits.length);
+        } else if (!chapterOverlay.classList.contains("open")) {
+          corridor.scrollBy({ left: -window.innerWidth * 0.55, behavior: "smooth" });
+        }
+      } else if (e.key.toLowerCase() === "r" && !sanctuary.classList.contains("open")) {
+        document.body.classList.toggle("recall-mode");
+      } else if (e.key.toLowerCase() === "c" && !sanctuary.classList.contains("open")) {
+        chapterOverlay.classList.contains("open") ? closeChapterOverlay() : openChapterOverlay();
+      } else if (e.key.toLowerCase() === "z") {
+        zKeyHeld = true;
+      }
+    });
+    window.addEventListener("keyup", e => {
+      if (e.key.toLowerCase() === "z") {
+        zKeyHeld = false;
+        if (!sanctuary.classList.contains("open")) hideLoupe();
+      }
+    });
+
+    loadExhibits();
   </script>
 </body>
 </html>
