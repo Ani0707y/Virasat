@@ -1,5 +1,59 @@
 [
   {
+    "id": "1848-lord-dalhousie-the-expansi",
+    "year": "1848",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Lord Dalhousie – The Expansionist Viceroy",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795454638/kvyobvcumrf11lxxbns9.jpg",
+    "insight": "• Dalhousie ka tenure as Governor‑General & Viceroy 1848‑1856, jab unhone Doctrine of Lapse introduce ki aur 1856 mein Oudh (including present‑day Bihar) ko annex kiya\n\n• Unke key annexations: Punjab (1849), Lower Burma (1852) aur Nagpur, Satara, Jhansi, Sambalpur – sab Doctrine of Lapse ke under\n\n• Railway & Telegraph policy: 1853 Railway Act (5,000 miles plan) aur 1854 pe pehli telegraph line Kolkata‑Delhi laid, jo 1857 ke Mutiny ko suppress karne mein crucial tha\n\n• Bihar‑specific angle: Oudh annexation ne Bengal Presidency ki revenue base badhai aur 1857 ke Arrah (Jagdishpur) siege (Bihar) ko spark kiya – Dalhousie ki aggressive policies ka direct fallout\n\n• Legacy: Doctrine of Lapse ko 1858 ke Crown Rule ke baad “policy of respect” ke naam se scrap kiya, lekin Dalhousie ki modernisation (railways, telegraph, education) ne British India ki administrative framework ko reshape kiya.",
+    "tags": [
+      "Doctrine of Lapse",
+      "Annexation of Oudh 1856",
+      "Railway Act 1853",
+      "Punjab annexation 1849",
+      "Arrah siege 1857 Bihar"
+    ],
+    "context": "Dalhousie ki expansionist policies ne British territorial control ko dramatically badhaya, lekin unka heavy‑handed annexation approach, especially Oudh, directly fed the 1857 rebellion, marking a turning point from Company to Crown rule. Unke infrastructure reforms (railways, telegraph) laid the foundation for modern administrative integration of India."
+  },
+  {
+    "id": "1856-prince-fakhr-ud-din-mirza-",
+    "year": "1856",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Prince Fakhr‑ud‑Din Mirza – Eldest Son of Bahadur Shah II",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795454810/hwpqo5vk8nf4jrq4wi9k.webp",
+    "insight": "• Prince Fakhr‑ud‑Din Mirza, eldest son of Bahadur Shah II, was painted by William Carpenter in February 1856 in the Delhi palace – just months before his death on 10 July 1856\n\n• The water‑colour portrait shows the prince with his treasurer and physician, highlighting the lingering Mughal court culture even as British power surged\n\n• Carpenter’s work was reproduced in The Illustrated London News on 12 September 1857, linking the image to the narrative of the 1857 uprising when the Mughal emperor was declared the symbolic head of the revolt\n\n• The painting is a primary visual source for UPSC‑BPSC questions on the “last Mughal” phase – it marks the end of Mughal sovereignty and the British‑led Crown Rule that followed after 1858\n\n• BPSC angle: the 1857 revolt quickly spread to Bihar (Arrah, Jagdishpur, Patna), where the Mughal‑inspired rebellion was led by local leaders like Kunwar Singh – the Delhi portrait underscores the pan‑Indian symbolism of the Mughal heir in the uprising",
+    "tags": [
+      "Prince Fakhr‑ud‑Din Mirza",
+      "1856 painting",
+      "Illustrated London News 1857",
+      "Bahadur Shah II heir",
+      "Mughal decline"
+    ],
+    "context": "The portrait captures the last Mughal heir just before his death, symbolising the fragile vestige of Mughal authority that the 1857 rebels tried to revive. Its reproduction in 1857 newspapers cemented the image as a visual rallying point for the anti‑British uprising that also ignited in Bihar."
+  },
+  {
+    "id": "1857-telegraph-key-the-silent-w",
+    "year": "1857",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Telegraph Key – The Silent Weapon of 1857",
+    "aspect": "wide",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795455130/wzu1avfnkm4eybccvndv.jpg",
+    "insight": "• 1850‑1851: East India Company set up the first experimental electric telegraph line (Kolkata‑Diamond Harbour) and opened it for public use, giving the British a rapid‑communication network just before the Mutiny\n\n• 1857: During the Sepoy Mutiny, the British used telegraph keys to transmit orders and troop movements within minutes, a decisive advantage over rebels who relied on messengers\n\n• Bihar link: In Saran‑Arrah (Bihar) rebels cut telegraph poles and even used the metal for makeshift weapons, showing how the technology became a battlefield itself\n\n• British commanders like Sir Colin Campbell (later Lord Clyde) coordinated suppression of Delhi, Lucknow and Kanpur through telegraph messages, enabling synchronized assaults\n\n• Historians (e.g., Bipan Chandra) describe the telegraph as the “silent weapon” that turned the rebellion into a communication war, a point often asked in Prelims match‑the‑following questions",
+    "tags": [
+      "Telegraph 1850",
+      "Sepoy Mutiny",
+      "Sir Colin Campbell",
+      "Arrah",
+      "Silent weapon"
+    ],
+    "context": "Telegraph lines gave the British a strategic edge in the 1857 Revolt, allowing instant dispatch of orders and intelligence, which turned the tide in key battles. Its impact was felt in Bihar too, where rebels both targeted and repurposed the lines, highlighting the technology's dual role as weapon and target."
+  },
+  {
     "id": "1857-the-enfield-p-53-catalyst-",
     "year": "1857",
     "chapter": "The Revolt of 1857",
@@ -87,6 +141,43 @@
     "context": "Bahadur Shah Zafar’s symbolic proclamation as Emperor during the 1857 revolt provided a unifying banner for disparate uprisings, while his capture and exile signaled the definitive end of Mughal sovereignty and the transition to direct British Crown rule."
   },
   {
+    "id": "1857-general-bakht-khan-delhi",
+    "year": "1857",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "General Bakht Khan: Commander of Delhi Forces",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795256220/virasat/oxjzmd1i3q64ryojlqpr.webp",
+    "insight": "Bakht Khan established a 'Court of Administration' (Jalsa) in Delhi to provide a democratic military and civil structure to the uprising.\n\nA former Subedar in the British artillery, his leadership bridged the gap between the symbolic authority of Bahadur Shah Zafar and the practical needs of the sepoys.",
+    "tags": [
+      "1857 Revolt",
+      "Delhi Siege",
+      "Court of Administration",
+      "Commander-in-Chief",
+      "Sepoy Mutiny",
+      "Bahadur Shah Zafar"
+    ],
+    "context": "After leading the mutiny in Bareilly, Bakht Khan arrived in Delhi in July 1857 and was appointed Commander-in-Chief by the Mughal Emperor to organize the city's defense."
+  },
+  {
+    "id": "1857-shah-mal-of-baghpat-the-fo",
+    "year": "1857",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Shah Mal of Baghpat – The Forgotten Jat Hero",
+    "aspect": "classic",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795453552/n5ohkoiako0ylfrgsmxe.jpg",
+    "insight": "• Shah Mal Singh Tomar (Baba Shahmal) was a Jat leader from Bijraul village, Baghpat, who mobilised local farmers against the East India Company’s heavy taxation in early 1857.\n\n• In June 1857 he seized 500 cattle and gathered a force that attacked the British outpost at Baraut and the market of Baghpat, signalling the first armed uprising in the region.\n\n• On 18 July 1857 his troops confronted the British near Badhot village; the engagement ended with Shah Mal’s death, but it inspired subsequent Jat participation in the 1857 rebellion.\n\n• Though largely forgotten in mainstream histories, Shah Mal’s actions are cited in the 1904 District Gazetteers of the United Provinces and in Crispin Bates’ *Subalterns and Raj* as an early example of indigenous resistance that pre‑dated the main mutiny.",
+    "tags": [
+      "Shah Mal Singh Tomar",
+      "Baghpat Jat uprising",
+      "1857 revolt",
+      "Baba Shahmal",
+      "East India Company taxation"
+    ],
+    "context": "The 1857 revolt marked the first large‑scale challenge to British rule, with leaders like Shah Mal mobilising local agrarian communities. \n\nHis martyrdom in Baghpat exemplifies the widespread, though often overlooked, participation of rural Jats in the struggle for independence."
+  },
+  {
     "id": "1857-begum-hazrat-mahal-the-beg",
     "year": "1857",
     "chapter": "The Revolt of 1857",
@@ -103,6 +194,24 @@
       "1984 commemorative stamp"
     ],
     "context": "Begum Hazrat Mahal’s regency epitomised the Oudh dimension of the 1857 Revolt, linking royal dispossession to mass resistance. \n\nHer simultaneous uprising with Bihar’s Kunwar Singh highlighted the pan‑regional character of the first war of independence."
+  },
+  {
+    "id": "1858-maulavi-ahmadullah-shah-fa",
+    "year": "1858",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Maulavi Ahmadullah Shah – Faizabad’s Torchbearer of 1857",
+    "aspect": "classic",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795454923/xfg2d214kkrglka8u4ll.webp",
+    "insight": "• 1787‑5 June 1858: Born in Faizabad, died fighting British forces at Powayan – the last major martyr of the 1857‑58 uprising\n\n• Leader of the Chapati‑Movement; his idea of distributing chapatis to mobilise peasants was the logistical backbone of the Awadh rebellion\n\n• Coordinated with Nana Sahib, Khan Bahadur Khan and Barkat Ahmad; together they captured Lucknow and declared Begum Hazrat Mahal as queen\n\n• Arrested in Patna by Lt. Thursbern (British officer from Punjab) – a direct Bihar link, showing the revolt’s spread to the North‑Western Provinces\n\n• Killed on 5 June 1858 by Raja Jagannath Singh of Powayan (who received the 50,000‑silver bounty) – exemplifies British use of local princely incentives to crush the rebellion",
+    "tags": [
+      "Chapati Movement",
+      "Patna arrest 1857",
+      "Raja Jagannath Singh",
+      "5 June 1858",
+      "Awadh rebellion"
+    ],
+    "context": "Ahmadullah Shah’s pan‑regional mobilisation linked Oudh, Rohilkhand and Bihar, making the 1857 revolt a truly all‑India challenge to Company rule. His death marked the extinguishing of the last organized Muslim leadership against the British, paving the way for the final suppression of the rebellion."
   },
   {
     "id": "1857-nana-saheb-leader-of-the-k",
@@ -123,22 +232,38 @@
     "context": "Nana Saheb’s leadership turned Kanpur into the epicentre of the 1857 rebellion, and his defiance after the denial of a pension epitomised the broader discontent with British annexation policies. \n\nThe brutal events at Kanpur and the subsequent British retaliation reshaped the mutiny’s trajectory, while the ripple effect in Bihar (Arrah siege) underscores the rebellion’s pan‑regional character."
   },
   {
-    "id": "1857-tatya-tope-general-of-the-",
-    "year": "1814",
+    "id": "1857-rani-lakshmibai-of-jhansi",
+    "year": "1857",
     "chapter": "The Revolt of 1857",
     "wing": "Virasat Chronological Corridor",
-    "title": "Tatya Tope: General of the 1857 Revolt",
+    "title": "Rani Lakshmibai of Jhansi",
     "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795160977/virasat/hzdt21ngwrlerza9klop.jpg",
-    "insight": "• Tatya Tope (Ramchandra Panduranga Yewalkar) born 16 Feb 1814 in Yeola, Maharashtra, became a key commander of the 1857 uprising, leading forces in Kanpur, Jhansi and later in Bihar’s Arrah region\n\n• He fought against British generals Sir Colin Campbell (Kanpur) and Sir John Michel (Jhansi), and later against Sir William Napier’s forces in the Rajputana campaigns\n\n• After the fall of Kanpur, Tope joined Rani Lakshmibai’s army, captured Gwalior, but was defeated by General Napier at Ranod and Sikar, forcing him into guerrilla warfare in the jungles of Bihar and Uttar Pradesh\n\n• In Bihar, he operated from Arrah (modern Bhojpur district), coordinating with Kunwar Singh’s irregulars; his activities contributed to the prolonged resistance that culminated in the 1858–59 amnesty and the eventual execution of Tope by hanging on 18 Apr 1859 at Sipri, Gwalior State\n\n• His legacy is commemorated in Bihar through annual Shaheed Mela at Sipri and memorials in Arrah, highlighting his role as a symbol of resistance against colonial rule",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795160984/virasat/e3rnucysliokcdnb1eyy.jpg",
+    "insight": "Refusing to accept Lord Dalhousie's Doctrine of Lapse upon the annexation of Jhansi, Rani Lakshmibai emerged as an iconic leader of the 1857 resistance. \n\nOpposing British forces under Sir Hugh Rose, she fought fiercely until her martyrdom at Gwalior, earning Rose's tribute as the bravest rebel commander.",
     "tags": [
-      "Tatya Tope",
-      "1814 birth",
-      "1859 execution",
-      "Bihar Arrah",
-      "Kunwar Singh"
+      "Revolt of 1857",
+      "Rani Lakshmibai",
+      "Doctrine of Lapse",
+      "Jhansi"
     ],
-    "context": "Tatya Tope’s leadership in the 1857 revolt exemplifies the widespread, multi‑regional nature of the uprising, linking the central rebellion in Kanpur and Jhansi to the resistance in Bihar’s Arrah region. \n\nHis execution in 1859 marked the end of organized armed resistance, yet his legacy continues to inspire regional pride and national remembrance of the struggle against colonial domination."
+    "context": "After the British East India Company refused to recognize her adopted heir Damodar Rao in 1854, Rani Lakshmibai joined the Great Revolt of 1857. \n\nShe mounted a legendary defense of Jhansi and led military operations alongside Tatya Tope before falling at Kotah-ki-Serai."
+  },
+  {
+    "id": "1857-rani-lakshmibai-the-queen-",
+    "year": "1857",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Rani Lakshmibai Leading the Jhansi Uprising",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795160989/virasat/upk7omonq9m3ojg2mjkr.jpg",
+    "insight": "Dispossessed by Lord Dalhousie's Doctrine of Lapse after her husband Raja Gangadhar Rao's demise, Rani Lakshmibai emerged as the fiercest military leader of the 1857 rebellion. \n\nHer valiant resistance against British forces under Sir Hugh Rose cemented her legacy as the paramount symbol of anti-colonial defiance.",
+    "tags": [
+      "Revolt of 1857",
+      "Rani Lakshmibai",
+      "Doctrine of Lapse",
+      "Jhansi"
+    ],
+    "context": "Following the British annexation of Jhansi in 1854 under the Doctrine of Lapse, Rani Lakshmibai assumed leadership of the rebel troops during the uprising. \n\nShe defended the fort of Jhansi before falling in combat near Gwalior in June 1858."
   },
   {
     "id": "1857-rohini-uprising-june-12-18",
@@ -157,6 +282,24 @@
       "Santhal Parganas mutiny"
     ],
     "context": "The Rohini uprising shows how the 1857 revolt penetrated even remote frontier stations of the Bengal Presidency, forcing British officers to conduct swift field courts‑martial. \n\nIts suppression pre‑empted a larger spread into the Bihar‑Saran belt, underscoring the limited reach of the rebellion beyond major centres."
+  },
+  {
+    "id": "1857-tatya-tope-general-of-the-",
+    "year": "1814",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Tatya Tope: General of the 1857 Revolt",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795160977/virasat/hzdt21ngwrlerza9klop.jpg",
+    "insight": "• Tatya Tope (Ramchandra Panduranga Yewalkar) born 16 Feb 1814 in Yeola, Maharashtra, became a key commander of the 1857 uprising, leading forces in Kanpur, Jhansi and later in Bihar’s Arrah region\n\n• He fought against British generals Sir Colin Campbell (Kanpur) and Sir John Michel (Jhansi), and later against Sir William Napier’s forces in the Rajputana campaigns\n\n• After the fall of Kanpur, Tope joined Rani Lakshmibai’s army, captured Gwalior, but was defeated by General Napier at Ranod and Sikar, forcing him into guerrilla warfare in the jungles of Bihar and Uttar Pradesh\n\n• In Bihar, he operated from Arrah (modern Bhojpur district), coordinating with Kunwar Singh’s irregulars; his activities contributed to the prolonged resistance that culminated in the 1858–59 amnesty and the eventual execution of Tope by hanging on 18 Apr 1859 at Sipri, Gwalior State\n\n• His legacy is commemorated in Bihar through annual Shaheed Mela at Sipri and memorials in Arrah, highlighting his role as a symbol of resistance against colonial rule",
+    "tags": [
+      "Tatya Tope",
+      "1814 birth",
+      "1859 execution",
+      "Bihar Arrah",
+      "Kunwar Singh"
+    ],
+    "context": "Tatya Tope’s leadership in the 1857 revolt exemplifies the widespread, multi‑regional nature of the uprising, linking the central rebellion in Kanpur and Jhansi to the resistance in Bihar’s Arrah region. \n\nHis execution in 1859 marked the end of organized armed resistance, yet his legacy continues to inspire regional pride and national remembrance of the struggle against colonial domination."
   },
   {
     "id": "1812-pir-ali-patna-s-unsung-reb",
@@ -231,93 +374,6 @@
     "context": "The Siege of Arrah demonstrated the strategic importance of Bihar in the 1857 rebellion, showing how local leadership (Kunwar Singh) could challenge British authority. Its successful relief highlighted the role of ad‑hoc British forces and became a celebrated episode of Anglo‑Indian military history."
   },
   {
-    "id": "1858-amar-singh-the-sustained-r",
-    "year": "1858",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Amar Singh: The Sustained Resistance of Jagdishpur",
-    "aspect": "wide",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795281376/virasat/ewuth2sz3hubwewy25gu.png",
-    "insight": "Amar Singh pioneered effective guerilla warfare in the Kaimur hills, maintaining a parallel rebel administration in Shahabad long after major centers like Delhi had fallen. \n\nHis leadership highlights the transition of the 1857 movement into a prolonged popular struggle in the Bihar region.",
-    "tags": [
-      "1857 Revolt",
-      "Jagdishpur",
-      "Bihar Resistance",
-      "Guerilla Warfare"
-    ],
-    "context": "Following the death of his brother Kunwar Singh in April 1858, Amar Singh assumed command of the rebel forces in Jagdishpur, continuing the armed defiance against British authority until late 1859."
-  },
-  {
-    "id": "1858-amar-singh-the-continued-s",
-    "year": "1858",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Amar Singh: The Continued Struggle of Jagdishpur",
-    "aspect": "wide",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795281197/virasat/fhljxeus0ef1grtrclko.png",
-    "insight": "Following Kunwar Singh’s death, Amar Singh maintained a parallel government and led sustained guerrilla warfare against British forces in the Kaimur hills. \n\nHis strategic mobility and local support made him one of the last major rebel leaders to be suppressed in the Bihar theater.",
-    "tags": [
-      "1857 Revolt",
-      "Amar Singh",
-      "Jagdishpur",
-      "Bihar Resistance"
-    ],
-    "context": "Amar Singh took command of the rebel forces in Bihar after his brother Kunwar Singh's death in April 1858, continuing the fight against British retribution. \n\nThe image depicts the grim reality of British hangings used to suppress the uprising in rural outposts."
-  },
-  {
-    "id": "1857-general-bakht-khan-delhi",
-    "year": "1857",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "General Bakht Khan: Commander of Delhi Forces",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795256220/virasat/oxjzmd1i3q64ryojlqpr.webp",
-    "insight": "Bakht Khan established a 'Court of Administration' (Jalsa) in Delhi to provide a democratic military and civil structure to the uprising.\n\nA former Subedar in the British artillery, his leadership bridged the gap between the symbolic authority of Bahadur Shah Zafar and the practical needs of the sepoys.",
-    "tags": [
-      "1857 Revolt",
-      "Delhi Siege",
-      "Court of Administration",
-      "Commander-in-Chief",
-      "Sepoy Mutiny",
-      "Bahadur Shah Zafar"
-    ],
-    "context": "After leading the mutiny in Bareilly, Bakht Khan arrived in Delhi in July 1857 and was appointed Commander-in-Chief by the Mughal Emperor to organize the city's defense."
-  },
-  {
-    "id": "1857-rani-lakshmibai-of-jhansi",
-    "year": "1857",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Rani Lakshmibai of Jhansi",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795160984/virasat/e3rnucysliokcdnb1eyy.jpg",
-    "insight": "Refusing to accept Lord Dalhousie's Doctrine of Lapse upon the annexation of Jhansi, Rani Lakshmibai emerged as an iconic leader of the 1857 resistance. \n\nOpposing British forces under Sir Hugh Rose, she fought fiercely until her martyrdom at Gwalior, earning Rose's tribute as the bravest rebel commander.",
-    "tags": [
-      "Revolt of 1857",
-      "Rani Lakshmibai",
-      "Doctrine of Lapse",
-      "Jhansi"
-    ],
-    "context": "After the British East India Company refused to recognize her adopted heir Damodar Rao in 1854, Rani Lakshmibai joined the Great Revolt of 1857. \n\nShe mounted a legendary defense of Jhansi and led military operations alongside Tatya Tope before falling at Kotah-ki-Serai."
-  },
-  {
-    "id": "1857-rani-lakshmibai-the-queen-",
-    "year": "1857",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Rani Lakshmibai Leading the Jhansi Uprising",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795160989/virasat/upk7omonq9m3ojg2mjkr.jpg",
-    "insight": "Dispossessed by Lord Dalhousie's Doctrine of Lapse after her husband Raja Gangadhar Rao's demise, Rani Lakshmibai emerged as the fiercest military leader of the 1857 rebellion. \n\nHer valiant resistance against British forces under Sir Hugh Rose cemented her legacy as the paramount symbol of anti-colonial defiance.",
-    "tags": [
-      "Revolt of 1857",
-      "Rani Lakshmibai",
-      "Doctrine of Lapse",
-      "Jhansi"
-    ],
-    "context": "Following the British annexation of Jhansi in 1854 under the Doctrine of Lapse, Rani Lakshmibai assumed leadership of the rebel troops during the uprising. \n\nShe defended the fort of Jhansi before falling in combat near Gwalior in June 1858."
-  },
-  {
     "id": "1857-sir-colin-campbell-command",
     "year": "1857",
     "chapter": "The Revolt of 1857",
@@ -333,23 +389,6 @@
       "Commander-in-Chief"
     ],
     "context": "Appointed Commander-in-Chief in July 1857, Campbell led the critical military operations that defeated the rebels at Cawnpore and finally recaptured Lucknow in March 1858."
-  },
-  {
-    "id": "1858-queen-victoria-s-proclamat",
-    "year": "1858",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Queen Victoria's Proclamation at Allahabad",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795161010/virasat/yifkszdrajdcryuz44gb.jpg",
-    "insight": "Read by Lord Canning at the grand Durbar in Allahabad on 1 November 1858, this royal proclamation marked the official transfer of governance from the East India Company to the British Crown. \n\nOften hailed as the 'Magna Carta of the people of India', it disavowed further territorial annexation and promised religious non-interference.",
-    "tags": [
-      "Queen Victoria's Proclamation",
-      "Lord Canning",
-      "Government of India Act 1858",
-      "Allahabad Durbar"
-    ],
-    "context": "Following the suppression of the Revolt of 1857, the British Crown assumed direct control over Indian administration, designating Lord Canning as the first Viceroy. \n\nThe declaration aimed to placate Indian subjects by guaranteeing customary rights and equal protection under the law."
   },
   {
     "id": "1858-sir-hugh-rose-commander-of",
@@ -369,6 +408,110 @@
     "context": "As the commander of the Central India Field Force, Sir Hugh Rose orchestrated the suppression of the 1857 uprising in Bundelkhand. His military campaign restored British authority across central provinces following the fall of major rebel strongholds."
   },
   {
+    "id": "1858-amar-singh-the-continued-s",
+    "year": "1858",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Amar Singh: The Continued Struggle of Jagdishpur",
+    "aspect": "wide",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795281197/virasat/fhljxeus0ef1grtrclko.png",
+    "insight": "Following Kunwar Singh’s death, Amar Singh maintained a parallel government and led sustained guerrilla warfare against British forces in the Kaimur hills. \n\nHis strategic mobility and local support made him one of the last major rebel leaders to be suppressed in the Bihar theater.",
+    "tags": [
+      "1857 Revolt",
+      "Amar Singh",
+      "Jagdishpur",
+      "Bihar Resistance"
+    ],
+    "context": "Amar Singh took command of the rebel forces in Bihar after his brother Kunwar Singh's death in April 1858, continuing the fight against British retribution. \n\nThe image depicts the grim reality of British hangings used to suppress the uprising in rural outposts."
+  },
+  {
+    "id": "1858-amar-singh-the-sustained-r",
+    "year": "1858",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Amar Singh: The Sustained Resistance of Jagdishpur",
+    "aspect": "wide",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795281376/virasat/ewuth2sz3hubwewy25gu.png",
+    "insight": "Amar Singh pioneered effective guerilla warfare in the Kaimur hills, maintaining a parallel rebel administration in Shahabad long after major centers like Delhi had fallen. \n\nHis leadership highlights the transition of the 1857 movement into a prolonged popular struggle in the Bihar region.",
+    "tags": [
+      "1857 Revolt",
+      "Jagdishpur",
+      "Bihar Resistance",
+      "Guerilla Warfare"
+    ],
+    "context": "Following the death of his brother Kunwar Singh in April 1858, Amar Singh assumed command of the rebel forces in Jagdishpur, continuing the armed defiance against British authority until late 1859."
+  },
+  {
+    "id": "1858-lord-canning-the-last-gove",
+    "year": "1858",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Lord Canning: The Last Governor-General",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795452640/bohxqtclifhwkhh4ubke.jpg",
+    "insight": "Lord Canning was the man who presided over the chaos of 1857 and then immediately restructured the entire British Raj. \n\nHe is famously known as the 'Last Governor-General and First Viceroy' of India, a title shift that marked the end of Company rule.\n\nUnder his leadership, the Government of India Act 1858 was passed, which officially transferred power from the East India Company to the British Crown. \n\nThis was a massive turning point because it meant the Queen of England now directly ruled India, ending the era of corporate colonialism.",
+    "tags": [
+      "Last Governor-General and First Viceroy",
+      "Government of India Act 1858",
+      "Transfer of Power to the Crown",
+      "End of East India Company Rule"
+    ],
+    "context": "Charles Canning served as Governor-General from 1856 to 1862, overseeing the critical transition after the Revolt of 1857. \n\nThe 1858 Act formally dissolved the East India Company's political powers, making him the first Viceroy of India."
+  },
+  {
+    "id": "1858-queen-victoria-s-proclamat",
+    "year": "1858",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Queen Victoria's Proclamation at Allahabad",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795161010/virasat/yifkszdrajdcryuz44gb.jpg",
+    "insight": "Read by Lord Canning at the grand Durbar in Allahabad on 1 November 1858, this royal proclamation marked the official transfer of governance from the East India Company to the British Crown. \n\nOften hailed as the 'Magna Carta of the people of India', it disavowed further territorial annexation and promised religious non-interference.",
+    "tags": [
+      "Queen Victoria's Proclamation",
+      "Lord Canning",
+      "Government of India Act 1858",
+      "Allahabad Durbar"
+    ],
+    "context": "Following the suppression of the Revolt of 1857, the British Crown assumed direct control over Indian administration, designating Lord Canning as the first Viceroy. \n\nThe declaration aimed to placate Indian subjects by guaranteeing customary rights and equal protection under the law."
+  },
+  {
+    "id": "1970-dastanb-mirza-ghalib-s-185",
+    "year": "1970",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Dastanbū: Mirza Ghalib’s 1857 Diary",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1796118109/nlolevyqnwbjdxxyzdmf.webp",
+    "insight": "• Ghalib’s Persian diary covers 11 May‑31 July 1857, giving a day‑by‑day eyewitness of the Delhi phase of the Revolt\n\n• First printed edition appeared in 1970 (Asia Publishing House, Bombay) translated by Khwaja Ahmad Faruqi; later Hindi edition (Saiyad Ainul Hasan, editor Abdul Bismillah) re‑issued by Rajkamal Prakashan in 2023\n\n• Ghalib’s stance is pro‑British – he calls the rebels “black‑hearted killers” and praises the “wisdom” of British officers, reflecting his quest for a pension from the colonial administration\n\n• He mentions being taken to Colonel Brown’s house after the British recaptured Delhi – a detail that links the narrative to the Patna‑based British officer who later became Commissioner of Bihar (Colonel Brown, 1858‑1860)\n\n• BPSC angle: Ghalib’s diary records the siege of Delhi and the subsequent British march through North‑East India, passing through Arrah and Patna, crucial theatres of the 1857 uprising in Bihar, underscoring the regional spread of the revolt.",
+    "tags": [
+      "1857 Revolt",
+      "Dastanbū",
+      "Mirza Ghalib",
+      "1970 first edition",
+      "Colonel Brown (Bihar)"
+    ],
+    "context": "Ghalib’s Dastanbū is a primary source that captures the urban experience of the 1857 Mutiny, especially the fall of Delhi, and reveals the poet’s alignment with the British for personal survival. \n\nIts publication in 1970 opened a new historiographical window into rebel‑British dynamics, influencing both mainstream and Bihar‑specific narratives of the revolt."
+  },
+  {
+    "id": "1959-the-first-indian-war-of-in",
+    "year": "1959",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "The First Indian War of Independence 1857-1859 by Karl Marx & Friedrich Engels",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795455331/qmdnq7qi3ytapghc4hws.jpg",
+    "insight": "• 1857-1859: First Indian War of Independence, Marx & Engels published a critical analysis in 1959, arguing it was a mass revolt, not a national war\n\n• 1857: Major uprising began in Meerut; 1858: British Viceroy Lord Canning declared martial law and later the Government of India Act 1858 transferred power from East India Company to Crown\n\n• 1857-1858: Key centres – Delhi (led by Bahadur Shah II), Lucknow (led by Nana Sahib), Kanpur (led by Rani Lakshmibai), Arrah (led by Kunwar Singh); British suppression led by Major General George Lloyd (Dinapore), Colonel James Outram (Lucknow), and Major Vincent Eyre (Arrah)\n\n• 1959: Marx & Engels’ book was published by Foreign Languages Publishing House, Moscow; foreword by Soviet historians; thesis: “The Indian revolt was a popular uprising, not a national war of independence”\n\n• Bihar angle: Arrah uprising (27 Jul–3 Aug 1857) led by Kunwar Singh; British relief by Major Vincent Eyre; Arrah House now a museum in Patna district, Bihar, commemorating the siege",
+    "tags": [
+      "Government of India Act 1858",
+      "Lord Canning 1858",
+      "Arrah Uprising 1857",
+      "Kunwar Singh",
+      "Marx & Engels 1959"
+    ],
+    "context": "The First Indian War of Independence, as analyzed by Marx and Engels, reframes the 1857 uprising as a mass revolt rather than a nationalistic war, influencing historiography of colonial resistance. In Bihar, the Arrah siege exemplifies local leadership and British military response, underscoring the regional diversity of the revolt."
+  },
+  {
     "id": "1883-the-expansion-of-england-s",
     "year": "1883",
     "chapter": "The Revolt of 1857",
@@ -384,6 +527,24 @@
       "Cambridge Regius Professor"
     ],
     "context": "1883 mein published, John Robert Seeley ki lectures series ne British imperialist ideology aur historiography ko deep legitimacy provide ki thi. \n\nIsne 1857 ke uprising ko nationalist struggle manne se inkar kar British rule ko civilizing mission ke roop mein frame kiya."
+  },
+  {
+    "id": "1899-kipling-s-imperialist-mani",
+    "year": "1899",
+    "chapter": "The Revolt of 1857",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Kipling’s Imperialist Manifesto – The White Man’s Burden",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795454745/r6ejtrpp1dw7zqxwbzcf.jpg",
+    "insight": "• 1899 mein Rudyard Kipling ne \"The White Man's Burden\" pehle The New York Sun (1 Feb) aur The Times (4 Feb) mein publish kiya – ye poem US‑Philippines war ke liye josh‑badhane wali imperialist rhetoric thi\n\n• Poem ka core idea “civilising mission” tha – white race ko “moral duty” di gayi ki wo “primitive peoples” ko Christianity, law aur modernity se uplift kare, jo British Raj ke “white man’s burden” ideology ka ek literary mirror tha\n\n• American politicians jaise Senator Benjamin Tillman ne 7 Feb 1899 ko Senate debate mein iske stanzas read kiye, isse US ko Philippines annex karne ka political justification mil gaya\n\n• Kipling ka verse British officials ne India, especially Bengal‑Patna belt, mein “benevolent assimilation” propaganda ke liye cite kiya – ye same paternalistic logic later Champaran Satyagraha (1917) ke British response mein dikhayi gayi, jahan colonial govt ne “burden” ko development ke roop mein justify kiya (Bihar‑specific colonial discourse)\n\n• Poem ko Mark Twain (1901) ne \"To the Person Sitting in Darkness\" se satirically attack kiya, jo UPSC‑BPSC ke anti‑imperialism debate ke liye classic reference hai",
+    "tags": [
+      "1899 publication",
+      "Civilising mission",
+      "Philippine‑US War",
+      "Senator Tillman reading",
+      "Mark Twain satire"
+    ],
+    "context": "Kipling ka \"The White Man's Burden\" British imperial ideology ko literary form mein codify karta hai, jo 19‑20 vi sadi ke colonial policies aur anti‑imperialist movements, dono ke liye ek reference point bana. Iska use British Raj ke propaganda mein aur US ke expansionist agenda mein dono hi contexts mein ek turning point tha."
   },
   {
     "id": "1909-v-d-savarkar-narrator-of-t",
@@ -453,149 +614,6 @@
     "context": "Historian R.C. Majumdar dwara 1957 me publish ki gayi landmark critical study (Calcutta).\n\nIs book ne V.D. Savarkar ke nationalist narrative ke contrast me scientific historiography present ki."
   },
   {
-    "id": "1858-lord-canning-the-last-gove",
-    "year": "1858",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Lord Canning: The Last Governor-General",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795452640/bohxqtclifhwkhh4ubke.jpg",
-    "insight": "Lord Canning was the man who presided over the chaos of 1857 and then immediately restructured the entire British Raj. \n\nHe is famously known as the 'Last Governor-General and First Viceroy' of India, a title shift that marked the end of Company rule.\n\nUnder his leadership, the Government of India Act 1858 was passed, which officially transferred power from the East India Company to the British Crown. \n\nThis was a massive turning point because it meant the Queen of England now directly ruled India, ending the era of corporate colonialism.",
-    "tags": [
-      "Last Governor-General and First Viceroy",
-      "Government of India Act 1858",
-      "Transfer of Power to the Crown",
-      "End of East India Company Rule"
-    ],
-    "context": "Charles Canning served as Governor-General from 1856 to 1862, overseeing the critical transition after the Revolt of 1857. \n\nThe 1858 Act formally dissolved the East India Company's political powers, making him the first Viceroy of India."
-  },
-  {
-    "id": "1848-lord-dalhousie-the-expansi",
-    "year": "1848",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Lord Dalhousie – The Expansionist Viceroy",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795454638/kvyobvcumrf11lxxbns9.jpg",
-    "insight": "• Dalhousie ka tenure as Governor‑General & Viceroy 1848‑1856, jab unhone Doctrine of Lapse introduce ki aur 1856 mein Oudh (including present‑day Bihar) ko annex kiya\n\n• Unke key annexations: Punjab (1849), Lower Burma (1852) aur Nagpur, Satara, Jhansi, Sambalpur – sab Doctrine of Lapse ke under\n\n• Railway & Telegraph policy: 1853 Railway Act (5,000 miles plan) aur 1854 pe pehli telegraph line Kolkata‑Delhi laid, jo 1857 ke Mutiny ko suppress karne mein crucial tha\n\n• Bihar‑specific angle: Oudh annexation ne Bengal Presidency ki revenue base badhai aur 1857 ke Arrah (Jagdishpur) siege (Bihar) ko spark kiya – Dalhousie ki aggressive policies ka direct fallout\n\n• Legacy: Doctrine of Lapse ko 1858 ke Crown Rule ke baad “policy of respect” ke naam se scrap kiya, lekin Dalhousie ki modernisation (railways, telegraph, education) ne British India ki administrative framework ko reshape kiya.",
-    "tags": [
-      "Doctrine of Lapse",
-      "Annexation of Oudh 1856",
-      "Railway Act 1853",
-      "Punjab annexation 1849",
-      "Arrah siege 1857 Bihar"
-    ],
-    "context": "Dalhousie ki expansionist policies ne British territorial control ko dramatically badhaya, lekin unka heavy‑handed annexation approach, especially Oudh, directly fed the 1857 rebellion, marking a turning point from Company to Crown rule. Unke infrastructure reforms (railways, telegraph) laid the foundation for modern administrative integration of India."
-  },
-  {
-    "id": "1856-prince-fakhr-ud-din-mirza-",
-    "year": "1856",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Prince Fakhr‑ud‑Din Mirza – Eldest Son of Bahadur Shah II",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795454810/hwpqo5vk8nf4jrq4wi9k.webp",
-    "insight": "• Prince Fakhr‑ud‑Din Mirza, eldest son of Bahadur Shah II, was painted by William Carpenter in February 1856 in the Delhi palace – just months before his death on 10 July 1856\n\n• The water‑colour portrait shows the prince with his treasurer and physician, highlighting the lingering Mughal court culture even as British power surged\n\n• Carpenter’s work was reproduced in The Illustrated London News on 12 September 1857, linking the image to the narrative of the 1857 uprising when the Mughal emperor was declared the symbolic head of the revolt\n\n• The painting is a primary visual source for UPSC‑BPSC questions on the “last Mughal” phase – it marks the end of Mughal sovereignty and the British‑led Crown Rule that followed after 1858\n\n• BPSC angle: the 1857 revolt quickly spread to Bihar (Arrah, Jagdishpur, Patna), where the Mughal‑inspired rebellion was led by local leaders like Kunwar Singh – the Delhi portrait underscores the pan‑Indian symbolism of the Mughal heir in the uprising",
-    "tags": [
-      "Prince Fakhr‑ud‑Din Mirza",
-      "1856 painting",
-      "Illustrated London News 1857",
-      "Bahadur Shah II heir",
-      "Mughal decline"
-    ],
-    "context": "The portrait captures the last Mughal heir just before his death, symbolising the fragile vestige of Mughal authority that the 1857 rebels tried to revive. Its reproduction in 1857 newspapers cemented the image as a visual rallying point for the anti‑British uprising that also ignited in Bihar."
-  },
-  {
-    "id": "1857-shah-mal-of-baghpat-the-fo",
-    "year": "1857",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Shah Mal of Baghpat – The Forgotten Jat Hero",
-    "aspect": "classic",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795453552/n5ohkoiako0ylfrgsmxe.jpg",
-    "insight": "• Shah Mal Singh Tomar (Baba Shahmal) was a Jat leader from Bijraul village, Baghpat, who mobilised local farmers against the East India Company’s heavy taxation in early 1857.\n\n• In June 1857 he seized 500 cattle and gathered a force that attacked the British outpost at Baraut and the market of Baghpat, signalling the first armed uprising in the region.\n\n• On 18 July 1857 his troops confronted the British near Badhot village; the engagement ended with Shah Mal’s death, but it inspired subsequent Jat participation in the 1857 rebellion.\n\n• Though largely forgotten in mainstream histories, Shah Mal’s actions are cited in the 1904 District Gazetteers of the United Provinces and in Crispin Bates’ *Subalterns and Raj* as an early example of indigenous resistance that pre‑dated the main mutiny.",
-    "tags": [
-      "Shah Mal Singh Tomar",
-      "Baghpat Jat uprising",
-      "1857 revolt",
-      "Baba Shahmal",
-      "East India Company taxation"
-    ],
-    "context": "The 1857 revolt marked the first large‑scale challenge to British rule, with leaders like Shah Mal mobilising local agrarian communities. \n\nHis martyrdom in Baghpat exemplifies the widespread, though often overlooked, participation of rural Jats in the struggle for independence."
-  },
-  {
-    "id": "1857-telegraph-key-the-silent-w",
-    "year": "1857",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Telegraph Key – The Silent Weapon of 1857",
-    "aspect": "wide",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795455130/wzu1avfnkm4eybccvndv.jpg",
-    "insight": "• 1850‑1851: East India Company set up the first experimental electric telegraph line (Kolkata‑Diamond Harbour) and opened it for public use, giving the British a rapid‑communication network just before the Mutiny\n\n• 1857: During the Sepoy Mutiny, the British used telegraph keys to transmit orders and troop movements within minutes, a decisive advantage over rebels who relied on messengers\n\n• Bihar link: In Saran‑Arrah (Bihar) rebels cut telegraph poles and even used the metal for makeshift weapons, showing how the technology became a battlefield itself\n\n• British commanders like Sir Colin Campbell (later Lord Clyde) coordinated suppression of Delhi, Lucknow and Kanpur through telegraph messages, enabling synchronized assaults\n\n• Historians (e.g., Bipan Chandra) describe the telegraph as the “silent weapon” that turned the rebellion into a communication war, a point often asked in Prelims match‑the‑following questions",
-    "tags": [
-      "Telegraph 1850",
-      "Sepoy Mutiny",
-      "Sir Colin Campbell",
-      "Arrah",
-      "Silent weapon"
-    ],
-    "context": "Telegraph lines gave the British a strategic edge in the 1857 Revolt, allowing instant dispatch of orders and intelligence, which turned the tide in key battles. Its impact was felt in Bihar too, where rebels both targeted and repurposed the lines, highlighting the technology's dual role as weapon and target."
-  },
-  {
-    "id": "1858-maulavi-ahmadullah-shah-fa",
-    "year": "1858",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Maulavi Ahmadullah Shah – Faizabad’s Torchbearer of 1857",
-    "aspect": "classic",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795454923/xfg2d214kkrglka8u4ll.webp",
-    "insight": "• 1787‑5 June 1858: Born in Faizabad, died fighting British forces at Powayan – the last major martyr of the 1857‑58 uprising\n\n• Leader of the Chapati‑Movement; his idea of distributing chapatis to mobilise peasants was the logistical backbone of the Awadh rebellion\n\n• Coordinated with Nana Sahib, Khan Bahadur Khan and Barkat Ahmad; together they captured Lucknow and declared Begum Hazrat Mahal as queen\n\n• Arrested in Patna by Lt. Thursbern (British officer from Punjab) – a direct Bihar link, showing the revolt’s spread to the North‑Western Provinces\n\n• Killed on 5 June 1858 by Raja Jagannath Singh of Powayan (who received the 50,000‑silver bounty) – exemplifies British use of local princely incentives to crush the rebellion",
-    "tags": [
-      "Chapati Movement",
-      "Patna arrest 1857",
-      "Raja Jagannath Singh",
-      "5 June 1858",
-      "Awadh rebellion"
-    ],
-    "context": "Ahmadullah Shah’s pan‑regional mobilisation linked Oudh, Rohilkhand and Bihar, making the 1857 revolt a truly all‑India challenge to Company rule. His death marked the extinguishing of the last organized Muslim leadership against the British, paving the way for the final suppression of the rebellion."
-  },
-  {
-    "id": "1899-kipling-s-imperialist-mani",
-    "year": "1899",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Kipling’s Imperialist Manifesto – The White Man’s Burden",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795454745/r6ejtrpp1dw7zqxwbzcf.jpg",
-    "insight": "• 1899 mein Rudyard Kipling ne \"The White Man's Burden\" pehle The New York Sun (1 Feb) aur The Times (4 Feb) mein publish kiya – ye poem US‑Philippines war ke liye josh‑badhane wali imperialist rhetoric thi\n\n• Poem ka core idea “civilising mission” tha – white race ko “moral duty” di gayi ki wo “primitive peoples” ko Christianity, law aur modernity se uplift kare, jo British Raj ke “white man’s burden” ideology ka ek literary mirror tha\n\n• American politicians jaise Senator Benjamin Tillman ne 7 Feb 1899 ko Senate debate mein iske stanzas read kiye, isse US ko Philippines annex karne ka political justification mil gaya\n\n• Kipling ka verse British officials ne India, especially Bengal‑Patna belt, mein “benevolent assimilation” propaganda ke liye cite kiya – ye same paternalistic logic later Champaran Satyagraha (1917) ke British response mein dikhayi gayi, jahan colonial govt ne “burden” ko development ke roop mein justify kiya (Bihar‑specific colonial discourse)\n\n• Poem ko Mark Twain (1901) ne \"To the Person Sitting in Darkness\" se satirically attack kiya, jo UPSC‑BPSC ke anti‑imperialism debate ke liye classic reference hai",
-    "tags": [
-      "1899 publication",
-      "Civilising mission",
-      "Philippine‑US War",
-      "Senator Tillman reading",
-      "Mark Twain satire"
-    ],
-    "context": "Kipling ka \"The White Man's Burden\" British imperial ideology ko literary form mein codify karta hai, jo 19‑20 vi sadi ke colonial policies aur anti‑imperialist movements, dono ke liye ek reference point bana. Iska use British Raj ke propaganda mein aur US ke expansionist agenda mein dono hi contexts mein ek turning point tha."
-  },
-  {
-    "id": "1959-the-first-indian-war-of-in",
-    "year": "1959",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "The First Indian War of Independence 1857-1859 by Karl Marx & Friedrich Engels",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1795455331/qmdnq7qi3ytapghc4hws.jpg",
-    "insight": "• 1857-1859: First Indian War of Independence, Marx & Engels published a critical analysis in 1959, arguing it was a mass revolt, not a national war\n\n• 1857: Major uprising began in Meerut; 1858: British Viceroy Lord Canning declared martial law and later the Government of India Act 1858 transferred power from East India Company to Crown\n\n• 1857-1858: Key centres – Delhi (led by Bahadur Shah II), Lucknow (led by Nana Sahib), Kanpur (led by Rani Lakshmibai), Arrah (led by Kunwar Singh); British suppression led by Major General George Lloyd (Dinapore), Colonel James Outram (Lucknow), and Major Vincent Eyre (Arrah)\n\n• 1959: Marx & Engels’ book was published by Foreign Languages Publishing House, Moscow; foreword by Soviet historians; thesis: “The Indian revolt was a popular uprising, not a national war of independence”\n\n• Bihar angle: Arrah uprising (27 Jul–3 Aug 1857) led by Kunwar Singh; British relief by Major Vincent Eyre; Arrah House now a museum in Patna district, Bihar, commemorating the siege",
-    "tags": [
-      "Government of India Act 1858",
-      "Lord Canning 1858",
-      "Arrah Uprising 1857",
-      "Kunwar Singh",
-      "Marx & Engels 1959"
-    ],
-    "context": "The First Indian War of Independence, as analyzed by Marx and Engels, reframes the 1857 uprising as a mass revolt rather than a nationalistic war, influencing historiography of colonial resistance. In Bihar, the Arrah siege exemplifies local leadership and British military response, underscoring the regional diversity of the revolt."
-  },
-  {
     "id": "1965-civil-rebellion-in-the-ind",
     "year": "1965",
     "chapter": "The Revolt of 1857",
@@ -612,23 +630,5 @@
       "Historiography 1857"
     ],
     "context": "S. B. Chaudhuri's work is a cornerstone in the historiography of 1857, shifting the focus from purely military causes to the socio-economic grievances of the civilian population. It remains a critical reference for UPSC and BPSC candidates analyzing the 'national character' and 'civilian dimension' of the First War of Independence."
-  },
-  {
-    "id": "1970-dastanb-mirza-ghalib-s-185",
-    "year": "1970",
-    "chapter": "The Revolt of 1857",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Dastanbū: Mirza Ghalib’s 1857 Diary",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1796118109/nlolevyqnwbjdxxyzdmf.webp",
-    "insight": "• Ghalib’s Persian diary covers 11 May‑31 July 1857, giving a day‑by‑day eyewitness of the Delhi phase of the Revolt\n\n• First printed edition appeared in 1970 (Asia Publishing House, Bombay) translated by Khwaja Ahmad Faruqi; later Hindi edition (Saiyad Ainul Hasan, editor Abdul Bismillah) re‑issued by Rajkamal Prakashan in 2023\n\n• Ghalib’s stance is pro‑British – he calls the rebels “black‑hearted killers” and praises the “wisdom” of British officers, reflecting his quest for a pension from the colonial administration\n\n• He mentions being taken to Colonel Brown’s house after the British recaptured Delhi – a detail that links the narrative to the Patna‑based British officer who later became Commissioner of Bihar (Colonel Brown, 1858‑1860)\n\n• BPSC angle: Ghalib’s diary records the siege of Delhi and the subsequent British march through North‑East India, passing through Arrah and Patna, crucial theatres of the 1857 uprising in Bihar, underscoring the regional spread of the revolt.",
-    "tags": [
-      "1857 Revolt",
-      "Dastanbū",
-      "Mirza Ghalib",
-      "1970 first edition",
-      "Colonel Brown (Bihar)"
-    ],
-    "context": "Ghalib’s Dastanbū is a primary source that captures the urban experience of the 1857 Mutiny, especially the fall of Delhi, and reveals the poet’s alignment with the British for personal survival. \n\nIts publication in 1970 opened a new historiographical window into rebel‑British dynamics, influencing both mainstream and Bihar‑specific narratives of the revolt."
   }
 ]
