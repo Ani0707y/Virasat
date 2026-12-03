@@ -632,6 +632,24 @@
     "context": "S. B. Chaudhuri's work is a cornerstone in the historiography of 1857, shifting the focus from purely military causes to the socio-economic grievances of the civilian population. It remains a critical reference for UPSC and BPSC candidates analyzing the 'national character' and 'civilian dimension' of the First War of Independence."
   },
   {
+    "id": "1809-henry-louis-vivian-derozio",
+    "year": "1809",
+    "chapter": "Socio-Religious Reform Movements",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Henry Louis Vivian Derozio – Pioneer of Young Bengal & Bengal Renaissance",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1796291160/f9aedesz8jcb4pqy9lfh.webp",
+    "insight": "• Born 18 April 1809 in Calcutta, Derozio became assistant head‑master of Hindu College in May 1826, igniting the Young Bengal movement.\n\n• His radical lectures on liberty, equality and rationalism led to the formation of the Academic Association (1828) and later the Society for the Acquisition of General Knowledge (1838).\n\n• Derozio’s poetry – especially “To India – My Native Land” (1828) – is hailed as the first modern Indian nationalist verse, influencing later reformers like Raja Rammohan Roy.\n\n• He briefly worked in his uncle’s indigo factory at Bhagalpur (present‑day Bihar), linking his legacy to the region’s early exposure to Western education.\n\n• Derozio was dismissed in April 1831 after conservative backlash and died of cholera on 26 December 1831; a commemorative stamp was issued in 2009.",
+    "tags": [
+      "Young Bengal",
+      "Hindu College 1826",
+      "Bengal Renaissance",
+      "Bhagalpur Indigo Factory",
+      "To India – My Native Land"
+    ],
+    "context": "Derozio’s introduction of Western liberal ideas at Hindu College sparked the Young Bengal movement, a crucible for early 19th‑century socio‑religious reforms that pre‑figured the later nationalist surge. \n\nHis brief stint in Bhagalpur ties the Bengal Renaissance to Bihar’s early modern educational encounters."
+  },
+  {
     "id": "1772-raja-rammohan-roy-father-o",
     "year": "1772",
     "chapter": "Socio-Religious Reform Movements",
@@ -758,6 +776,24 @@
     "context": "Lord William Bentinck's tenure (1828–1835) marked a decisive shift from mere territorial expansion to active social and administrative reform, most notably the legal abolition of Sati and the systematic suppression of Thuggee. His policies laid the institutional groundwork for the English education system and modernized the colonial administration, significantly influencing the socio-religious landscape of Bengal and Bihar."
   },
   {
+    "id": "1838-keshab-chandra-sen-the-chr",
+    "year": "1838",
+    "chapter": "Socio-Religious Reform Movements",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Keshab Chandra Sen – The Christian‑Infused Brahmo Reformer",
+    "aspect": "tall",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1796290719/n0lyqffe4buuwgm7ocyr.webp",
+    "insight": "• Joined Brahmo Samaj at age 19 in 1857, the year of the Revolt, marking the entry of a youthful reformer into the movement\n\n• Formed the Bharatvarshiya Brahmo Samaj in 1866, breaking away from the Adi Samaj over Christian influences\n\n• Visited Bihar in 1867, establishing Brahmo branches in Patna, Bhagalpur and Muzaffarpur – a key BPSC hook linking the reformer to the state\n\n• Secured legal recognition of Brahmo marriage rites in the 1872 Marriage Act, a milestone for widow‑remarriage and inter‑caste unions\n\n• Lectured in England (1870) and met Queen Victoria, using the audience to promote social reform ideas back in India",
+    "tags": [
+      "Brahmo Samaj 1828",
+      "Keshab Chandra Sen 1866",
+      "Marriage Act 1872",
+      "Queen Victoria audience 1870",
+      "Bihar tour 1867"
+    ],
+    "context": "Sen’s synthesis of Christian theology with Brahmo rationalism broadened the reform agenda, influencing legislation on marriage and catalyzing the spread of Brahmo ideas to Bihar. \n\nHis actions exemplify the 19th‑century socio‑religious ferment that laid groundwork for later nationalist movements."
+  },
+  {
     "id": "1856-hindu-widow-remarriage-act",
     "year": "1856",
     "chapter": "Socio-Religious Reform Movements",
@@ -828,41 +864,5 @@
       "Bihar women’s movement"
     ],
     "context": "The Sarda Act marked the first colonial law targeting child marriage, reflecting the convergence of nationalist women’s activism and British legislative reform. Its enactment and subsequent amendments became a benchmark for later gender‑rights legislation in independent India."
-  },
-  {
-    "id": "1838-keshab-chandra-sen-the-chr",
-    "year": "1838",
-    "chapter": "Socio-Religious Reform Movements",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Keshab Chandra Sen – The Christian‑Infused Brahmo Reformer",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1796290719/n0lyqffe4buuwgm7ocyr.webp",
-    "insight": "• Joined Brahmo Samaj at age 19 in 1857, the year of the Revolt, marking the entry of a youthful reformer into the movement\n\n• Formed the Bharatvarshiya Brahmo Samaj in 1866, breaking away from the Adi Samaj over Christian influences\n\n• Visited Bihar in 1867, establishing Brahmo branches in Patna, Bhagalpur and Muzaffarpur – a key BPSC hook linking the reformer to the state\n\n• Secured legal recognition of Brahmo marriage rites in the 1872 Marriage Act, a milestone for widow‑remarriage and inter‑caste unions\n\n• Lectured in England (1870) and met Queen Victoria, using the audience to promote social reform ideas back in India",
-    "tags": [
-      "Brahmo Samaj 1828",
-      "Keshab Chandra Sen 1866",
-      "Marriage Act 1872",
-      "Queen Victoria audience 1870",
-      "Bihar tour 1867"
-    ],
-    "context": "Sen’s synthesis of Christian theology with Brahmo rationalism broadened the reform agenda, influencing legislation on marriage and catalyzing the spread of Brahmo ideas to Bihar. \n\nHis actions exemplify the 19th‑century socio‑religious ferment that laid groundwork for later nationalist movements."
-  },
-  {
-    "id": "1809-henry-louis-vivian-derozio",
-    "year": "1809",
-    "chapter": "Socio-Religious Reform Movements",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Henry Louis Vivian Derozio – Pioneer of Young Bengal & Bengal Renaissance",
-    "aspect": "tall",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1796291160/f9aedesz8jcb4pqy9lfh.webp",
-    "insight": "• Born 18 April 1809 in Calcutta, Derozio became assistant head‑master of Hindu College in May 1826, igniting the Young Bengal movement.\n\n• His radical lectures on liberty, equality and rationalism led to the formation of the Academic Association (1828) and later the Society for the Acquisition of General Knowledge (1838).\n\n• Derozio’s poetry – especially “To India – My Native Land” (1828) – is hailed as the first modern Indian nationalist verse, influencing later reformers like Raja Rammohan Roy.\n\n• He briefly worked in his uncle’s indigo factory at Bhagalpur (present‑day Bihar), linking his legacy to the region’s early exposure to Western education.\n\n• Derozio was dismissed in April 1831 after conservative backlash and died of cholera on 26 December 1831; a commemorative stamp was issued in 2009.",
-    "tags": [
-      "Young Bengal",
-      "Hindu College 1826",
-      "Bengal Renaissance",
-      "Bhagalpur Indigo Factory",
-      "To India – My Native Land"
-    ],
-    "context": "Derozio’s introduction of Western liberal ideas at Hindu College sparked the Young Bengal movement, a crucible for early 19th‑century socio‑religious reforms that pre‑figured the later nationalist surge. \n\nHis brief stint in Bhagalpur ties the Bengal Renaissance to Bihar’s early modern educational encounters."
   }
 ]
