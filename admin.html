@@ -1010,9 +1010,9 @@ Filename: "${fname}". Curator hint: "${hint}".
 Identify ONLY what is genuinely shown—do NOT invent facts. If a Curator Hint is provided, trust it strongly unless the image clearly shows printed text contradicting it.
 Return ONLY valid JSON:
 {
-  "subject": "Exact name of person, event, landmark, or book + author",
+  "subject": "Exact name of person, organization/movement, event, landmark, or book + author",
   "visible_text": "Any exact title/caption/year printed on the image, or empty string",
-  "category": "portrait | event | book | weapon | landmark | document"
+  "category": "person | organization | movement | event | book | weapon | landmark | document"
 }`;
 
       for (const model of visionModels) {
@@ -1042,42 +1042,50 @@ Return ONLY valid JSON:
     }
 
     async function stage2WebResearch(apiKey, idInfo, hint, style) {
-      const styleGuide = style === "hinglish"
-        ? `Write "insight" and "context" in crystal-clear, natural HINGLISH (conversational Hindi in English script + exact English UPSC/BPSC terminology, Acts, dates, committees, and quotes). Easy to revise in 5 seconds, zero textbook fluff.`
-        : `Write "insight" and "context" in crisp, direct everyday English—packed with verified UPSC/BPSC Prelims & Mains facts, zero dry filler.`;
+      const languageRule = style === "hinglish"
+        ? `Write in clean, natural Hinglish (Hindi in Roman script mixed with standard English historical terms—e.g., "1856 mein pass hua", "Monotheism ka samarthan kiya"). Do NOT use textbook Hindi or overly formal English.`
+        : `Write in clean, crisp, exam-ready English mixed with exact UPSC/BPSC historical terms, Acts, dates, and quotes. Do NOT use verbose or overly formal academic prose.`;
 
       const allowedChaptersList = SPECTRUM_CHAPTERS.map((c, i) => `${i + 1}. "${c}"`).join("\n");
 
-      const researchPrompt = `You are an elite UPSC CSE & BPSC (Bihar PSC) Modern Indian History faculty & fact-checker (Spectrum by Rajiv Ahir / NCERT standard).
-Use your browser_search tool to verify EVERY date, Act, British commander, commission, quote, and Bihar/BPSC link for this subject BEFORE writing:
+      const researchPrompt = `You are an expert BPSC & UPSC Modern Indian History curator for the "Virasat" visual revision archive. Your sole goal is to generate ultra-accurate, exam-ready, crisp content anchored in Spectrum (A Brief History of Modern India) and BPSC Prelims/Mains requirements.
+
+Use your browser_search tool to verify EVERY date, Act, reformer, organization, British commander, Viceroy, newspaper, book, quote, and Bihar/BPSC link BEFORE writing:
 - Subject: "${idInfo.subject}"
 - Visible text on artwork: "${idInfo.visible_text || "none"}"
 - Category: "${idInfo.category}"
 - Curator Hint: "${hint || "none"}"
 
-CRITICAL UPSC + BPSC ACCURACY & SPECTRUM CHAPTER LOCK RULES:
-1. ZERO HALLUCINATION: Verify every single date, Act, name, and quote via browser_search.
-2. "year": The TRUE 4-digit historical year (for books = exact first publication year, e.g., R.C. Majumdar = "1957", S.N. Sen = "1957", Savarkar = "1909"; for Viceroys/events = their defining landmark year, e.g., Lord Canning = "1858", Battle of Plassey = "1757").
-3. "chapter": MUST pick EXACTLY ONE chapter string verbatim from this canonical Spectrum list (NEVER invent new one-off chapter names! Note: ALL 1857 leaders, Bihar 1857, Queen Victoria's 1858 Proclamation, Lord Canning's 1857–58 role, and 1857 historiography books belong under "The Revolt of 1857"):
+STRICT RULES:
+1. LANGUAGE & TONE: ${languageRule}
+2. FACTUAL PRECISION: Zero hallucination. Verify every fact via browser_search. Never mix up reformers, acts, or years (e.g., do NOT credit Vidyasagar for the 1891 Age of Consent Act; do NOT confuse Arya Samaj institution details with Swami Dayanand's personal biography).
+3. NO FLUFF: Every single bullet point must carry high-yield exam value (exact dates, acts, newspapers, books, places, Viceroys, British commanders/suppressors where applicable, and key quotes).
+4. BIHAR / BPSC CONNECTION: Whenever genuinely relevant to the topic/event/person, include a concise "• Bihar Connection (BPSC Special) – ..." bullet point. If there is no real Bihar link, skip it—never invent one.
+5. INSTITUTION vs. PERSON: If the subject is an organization/movement (e.g., Arya Samaj, Brahmo Samaj), focus on its foundation, HQ, principles, splits, and network—do not overload the founder's personal bio. If it is a person, focus on their biography, guru, books, quotes, and unique milestones.
+
+OUTPUT FIELD RULES (Strictly map these exact fields into JSON):
+- "year": Single 4-digit year of the most iconic historical milestone (or birth year for biography cards; exact first publication year for book covers, e.g., R.C. Majumdar = "1957", S.N. Sen = "1957", Savarkar = "1909").
+- "chapter": Exact standard Spectrum chapter name — MUST pick EXACTLY ONE string verbatim from this canonical list (NEVER invent new one-off chapter names! Note: ALL 1857 leaders, Bihar 1857, Queen Victoria's 1858 Proclamation, Lord Canning's 1857–58 role, and 1857 historiography books belong under "The Revolt of 1857"):
 ${allowedChaptersList}
-4. "title": Crisp, memorable exhibit title.
-5. "insight": ${styleGuide} Format as 4 to 6 high-yield exam bullet points separated by "\\n" (each starting with "• "). MUST cover ALL Prelims + Mains exam-askable points:
-   - Exact tenure/dates, key Acts & provisions.
-   - For Revolt centres/leaders: exact centre, Indian leader, AND the British officer who suppressed it (classic match-the-following PYQ!).
-   - For historians/books: exact publication year, commissioning body/foreword if any, and their exact famous thesis/quote.
-   - BIHAR / BPSC ANGLE: Whenever the topic has ANY connection to Bihar (Arrah, Jagdishpur, Danapur, Patna, Peer Ali, Kunwar Singh, Amar Singh, Santhal, Champaran, etc.), explicitly include that BPSC-specific fact!
-6. "tags": 4 to 5 ultra-specific Prelims recall hooks (exact Acts, years, nicknames, commanders, or famous quotes — NEVER generic filler like "Indian History" or "UPSC").
-7. "context": 2 crisp, fact-checked sentences giving the Mains-ready historical significance and turning point.
+- "title": Catchy, exam-focused recall title strictly in the format: "Subject (Year): Core Contribution".
+- "insight": 5 to 6 concise bullet points separated by "\\n", each starting with "• ". Structure:
+  • Date/Place/Foundation – ...
+  • Core Ideology / Cause / Event – ...
+  • Key Acts / Texts / Newspapers / Quotes – ...
+  • Institutional Roles / Social Impact / Splits – ...
+  • Bihar Connection (BPSC Special) – ... (ONLY if historically accurate; otherwise include a 5th/6th high-yield exam milestone/legacy bullet)
+- "tags": Array of 8 to 10 high-yield keywords for quick search & recall (exact dates, Acts, books, places, Viceroys, nicknames, quotes — NEVER generic filler like "Indian History" or "UPSC").
+- "context": One tight 3–4 sentence paragraph (in the selected language/tone) connecting the cause, action, and long-term impact on Modern India / the freedom struggle.
 
 Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON):
 {
   "year": "<4-digit YYYY>",
-  "title": "<crisp title>",
   "chapter": "<exact chapter string from the Spectrum list above>",
+  "title": "<Subject (Year): Core Contribution>",
   "wing": "Virasat Chronological Corridor",
-  "insight": "• Point 1\\n• Point 2\\n• Point 3\\n• Point 4\\n• Point 5",
-  "tags": ["<hook 1>", "<hook 2>", "<hook 3>", "<hook 4>", "<hook 5>"],
-  "context": "<2 verified Mains-ready sentences>"
+  "insight": "• Date/Place/Foundation – ...\\n• Core Ideology / Cause / Event – ...\\n• Key Acts / Texts / Newspapers / Quotes – ...\\n• Institutional Roles / Social Impact / Splits – ...\\n• Bihar Connection (BPSC Special) – ...",
+  "tags": ["<keyword 1>", "<keyword 2>", "<keyword 3>", "<keyword 4>", "<keyword 5>", "<keyword 6>", "<keyword 7>", "<keyword 8>"],
+  "context": "<One tight 3-4 sentence paragraph connecting cause, action, and long-term impact>"
 }`;
 
       const researchModels = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
@@ -1089,11 +1097,11 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
           const data = await groqChat(apiKey, {
             model,
             temperature: 0.15,
-            max_tokens: 1500,
+            max_tokens: 2200,
             reasoning_effort: "low",
             tools: [{ type: "browser_search" }],
             messages: [
-              { role: "system", content: "You are a strict UPSC CSE & BPSC Modern Indian History fact-checker. Always verify dates, Acts, commanders, and quotes with browser_search, pick a chapter strictly from the provided Spectrum list, and return strictly valid JSON." },
+              { role: "system", content: "You are an expert BPSC & UPSC Modern Indian History curator for the Virasat visual revision archive. Always verify dates, Acts, reformers, institutions, and Bihar connections via browser_search, lock chapter to the provided Spectrum list, and return strictly valid JSON." },
               { role: "user", content: researchPrompt }
             ]
           });
@@ -1111,10 +1119,10 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
       const fbData = await groqChat(apiKey, {
         model: "qwen/qwen3.8-27b",
         temperature: 0.2,
-        max_tokens: 1300,
+        max_tokens: 1800,
         response_format: { type: "json_object" },
         messages: [
-          { role: "system", content: "You are a strict UPSC CSE & BPSC Modern Indian History fact-checker. Pick a chapter strictly from the provided Spectrum list and return strictly valid JSON." },
+          { role: "system", content: "You are an expert BPSC & UPSC Modern Indian History curator for the Virasat visual revision archive. Lock chapter to the provided Spectrum list and return strictly valid JSON." },
           { role: "user", content: researchPrompt.replace("Use your browser_search tool to verify", "Carefully recall and verify") }
         ]
       });
@@ -1158,7 +1166,11 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
         if (parsed.chapter) document.getElementById("field-chapter").value = cleanCitations(parsed.chapter);
         if (parsed.wing) document.getElementById("field-wing").value = cleanCitations(parsed.wing);
         if (parsed.insight) document.getElementById("field-insight").value = cleanCitations(parsed.insight);
-        if (Array.isArray(parsed.tags)) document.getElementById("field-tags").value = parsed.tags.map(cleanCitations).join(", ");
+        if (Array.isArray(parsed.tags)) {
+          document.getElementById("field-tags").value = parsed.tags.map(cleanCitations).filter(Boolean).join(", ");
+        } else if (typeof parsed.tags === "string" && parsed.tags.trim()) {
+          document.getElementById("field-tags").value = cleanCitations(parsed.tags);
+        }
         if (parsed.context) document.getElementById("field-context").value = cleanCitations(parsed.context);
         refreshPreviewCard();
 
