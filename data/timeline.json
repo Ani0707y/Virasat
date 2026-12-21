@@ -690,6 +690,28 @@
     "context": "Lord William Bentinck's tenure (1828–1835) marked a decisive shift from mere territorial expansion to active social and administrative reform, most notably the legal abolition of Sati and the systematic suppression of Thuggee. His policies laid the institutional groundwork for the English education system and modernized the colonial administration, significantly influencing the socio-religious landscape of Bengal and Bihar."
   },
   {
+    "id": "1829-bengal-sati-regulation-act",
+    "year": "1829",
+    "chapter": "Socio-Religious Reform Movements",
+    "wing": "Virasat Chronological Corridor",
+    "title": "Bengal Sati Regulation Act (1829): First Legal Ban on Sati",
+    "aspect": "wide",
+    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1797840900/olfyum9btqfjyebm7a81.jpg",
+    "insight": "• 4 December 1829 – Bengal Sati Regulation (Regulation XVII) enacted by Governor‑General Lord William Bentinck in Calcutta.\n\n• Aim – Declare the practice of sati illegal and punishable under criminal courts, ending widow‑burning.\n\n• Key proponents – Hindu reformer Raja Rammohun Roy and missionary William Carey lobbied; opposition led by Radhakanta Deb & the Dharma Sabha.\n\n• Enforcement – Zamindars & police made responsible for reporting any intended sacrifice; penalties up to ₹200 fine or 6 months imprisonment.\n\n• Legacy – First major British social‑reform legislation; paved way for later gender‑rights laws (e.g., Age of Consent Act 1891) and set precedent for state intervention in ‘customary’ practices.",
+    "tags": [
+      "1829",
+      "Sati Regulation",
+      "Lord William Bentinck",
+      "Raja Rammohun Roy",
+      "Dharma Sabha",
+      "Widow Burning Ban",
+      "British India Social Reform",
+      "Zamindar Accountability",
+      "Criminal Courts"
+    ],
+    "context": "Sati ka prachaar Bengal mein 19th sadi ke shuruat tak tezi se faila tha, lekin Raja Rammohun Roy ki aawaz aur Bentinck ki reformist policy ne 4 December 1829 ko isko illegal kar diya. \n\nAct ne zamindaron aur police ko reporting ki zimmedari di, jis se British administration ne social customs par pehli baar sakht kanuni kadam uthaya, jo aage chal kar women's rights aur colonial law‑making ka buniyadi model bana."
+  },
+  {
     "id": "1809-henry-louis-vivian-derozio",
     "year": "1809",
     "chapter": "Socio-Religious Reform Movements",
@@ -1738,27 +1760,5 @@
       "British‑Indian liaison"
     ],
     "context": "Andrews ka South Africa trip 1914 ne Gandhi ko ek global platform diya aur unke vapas Bharat aane ka rasta saaf kiya, jisse Congress ki anti‑colonial thrust mazboot hui. \n\nUnka Christian‑based social reform, Dalit‑satyagraha mein hissa, aur labour‑rights activism ne modern India ki secular aur inclusive freedom movement ko shape diya."
-  },
-  {
-    "id": "1829-bengal-sati-regulation-act",
-    "year": "1829",
-    "chapter": "Socio-Religious Reform Movements",
-    "wing": "Virasat Chronological Corridor",
-    "title": "Bengal Sati Regulation Act (1829): First Legal Ban on Sati",
-    "aspect": "wide",
-    "image": "https://res.cloudinary.com/gl0wtsev/image/upload/v1797840900/olfyum9btqfjyebm7a81.jpg",
-    "insight": "• 4 December 1829 – Bengal Sati Regulation (Regulation XVII) enacted by Governor‑General Lord William Bentinck in Calcutta.\n\n• Aim – Declare the practice of sati illegal and punishable under criminal courts, ending widow‑burning.\n\n• Key proponents – Hindu reformer Raja Rammohun Roy and missionary William Carey lobbied; opposition led by Radhakanta Deb & the Dharma Sabha.\n\n• Enforcement – Zamindars & police made responsible for reporting any intended sacrifice; penalties up to ₹200 fine or 6 months imprisonment.\n\n• Legacy – First major British social‑reform legislation; paved way for later gender‑rights laws (e.g., Age of Consent Act 1891) and set precedent for state intervention in ‘customary’ practices.",
-    "tags": [
-      "1829",
-      "Sati Regulation",
-      "Lord William Bentinck",
-      "Raja Rammohun Roy",
-      "Dharma Sabha",
-      "Widow Burning Ban",
-      "British India Social Reform",
-      "Zamindar Accountability",
-      "Criminal Courts"
-    ],
-    "context": "Sati ka prachaar Bengal mein 19th sadi ke shuruat tak tezi se faila tha, lekin Raja Rammohun Roy ki aawaz aur Bentinck ki reformist policy ne 4 December 1829 ko isko illegal kar diya. \n\nAct ne zamindaron aur police ko reporting ki zimmedari di, jis se British administration ne social customs par pehli baar sakht kanuni kadam uthaya, jo aage chal kar women's rights aur colonial law‑making ka buniyadi model bana."
   }
 ]
